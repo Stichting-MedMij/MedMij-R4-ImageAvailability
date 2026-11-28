@@ -31,7 +31,9 @@ Daarnaast gelden de specificaties genoemd in de [algemene inleiding](https://inf
 Geen nadere specificatie, anders dan genoemd in de [algemene inleiding](https://informatiestandaarden.nictiz.nl/wiki/MedMij:FO:V1/FunctioneelOntwerp#Geografische_reikwijdte) van de functionele ontwerpen binnen MedMij.
 
 ### Kwalificatie en testen
-De usecase uit dit ontwerp is in productie getoetst in een pilot met twee ziekenhuizen. De pilot is afgerond. Burgers konden hun medische beelden en verslagen via hun PGO inzien, en de gegevensdienst werkte technisch betrouwbaar. Als vervolgstap onderzoekt een proof of concept (PoC) of de gegegevensdienst via de landelijke infrastructuur voor beelduitwisseling tussen zorgaanbieders kan worden opgeschaald.
+De vorige versie van dit ontwerp (1.0.0-rc.2) is in productie getoetst in een pilot met twee ziekenhuizen. Burgers konden hun medische beelden en verslagen via hun PGO inzien, en de gegevensdienst werkte technisch betrouwbaar. Deze versie verwerkt de verbeterpunten uit die pilot, doorloopt een ketentest en wordt daarna in productie genomen. Vervolgens vormt deze versie de basis voor een proof of concept, die onder meer met een productiepilot onderzoekt of de gegevensdienst via de landelijke infrastructuur voor beeldbeschikbaarheid tussen zorgaanbieders kan worden opgeschaald.
+
+Later volgt meer informatie over kwalificatie.
 
 ## Usecases
 

@@ -62,7 +62,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 7. | Als het laden langer duurt dan 60 seconden, dient de gebruiker te worden geïnformeerd. |
 | 8. | De viewer opent in hetzelfde venster of in een herkenbare pagina binnen de PGO (geen verwarring met andere portalen). |
 | 9. | De gebruiker kan in- en uitzoomen bij het bekijken van het beeld. |
-| 10. | De gebruiker kan intuïtief door de beelden binnen een serie navigeren (bijvoorbeeld door te scrollen of te swipen) en deze afspelen als een filmpje wanneer een document meerdere beelden bevat (bijvoorbeeld bij een CT of MRI). Intuïtief houdt hier in dat de gebruiker met één handeling naar het volgende of vorige beeld gaat: bij meerdere instances door de instances, bij één multiframe-instance door de frames. |
+| 10. | De gebruiker kan intuïtief door de beelden binnen een beeldenreeks (serie) navigeren (bijvoorbeeld door te scrollen of te swipen) en deze afspelen als een filmpje wanneer een document meerdere beelden bevat (bijvoorbeeld bij een CT of MRI). Intuïtief houdt hier in dat de gebruiker met één handeling naar het volgende of vorige beeld gaat: bij meerdere instances door de instances, bij één multiframe-instance door de frames. |
 | 11. | Bevat een serie naast andere instances een multiframe-instance, dan wordt deze als één beeld getoond, met een aanduiding dat het meerdere beelden bevat. De gebruiker kan de multiframe-instance openen om door de frames te navigeren en deze af te spelen, en keert bij het verlaten terug naar de serie. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
@@ -84,7 +84,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 1. | Bij elk verslag of beeld wordt automatisch gecontroleerd of er een bijbehorend gekoppeld document is (i.e. verslag bij beeld of beeld bij verslag). |
 | 2. | Indien gekoppeld, worden beeld en verslag in het overzicht duidelijk visueel gelinkt. |
 | 3. | De koppeling gebeurt op basis van een gedeelde unieke identifier (AccessionNumber, bbs-medmij-dataelement-3). |
-| 4. | Bij elk onderzoek in het overzicht geven iconen of labels aan welke documenten beschikbaar zijn: een beeldicoon of beeldlabel als er alleen een beeld is, een verslagicoon of verslaglabel als er alleen een verslag is, en beide iconen of labels als er een beeld en een verslag zijn. |
+| 4. | Bij elk onderzoek in het overzicht geven iconen of labels aan welke documenten beschikbaar zijn: een beeldicoon of -label als er alleen een beeld is, een verslagicoon of -label als er alleen een verslag is, en beide iconen of labels als er zowel een beeld als verslag beschikbaar zijn. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- | --- |
@@ -139,7 +139,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | --- | --- |
 | 1. | Bij elk beschikbaar beeld is een duidelijke knop zichtbaar met het label 'Download beeld'. |
 | 2. | De gebruiker kan kiezen om dit op te slaan in: <br/> <ul> <li> [DICOM-formaat](https://dicom.nema.org/medical/dicom/2018d/output/html/part10.html) (standaard voor beelden); <li> JPEG-formaat (voor persoonlijk gebruik of eenvoudige weergave). |
-| 3. | Wanneer de gebruiker kiest voor het originele formaat (DICOM), wordt een melding getoond met: <br/> <ul> <li> de aanduiding dat het om een DICOM-bestand gaat en dat er een geschikte viewer nodig is; <li> een waarschuwing dat de bestandsgrootte (MB/GB) groot kan zijn. |
+| 3. | Wanneer de gebruiker kiest voor het originele formaat (DICOM), wordt een melding getoond met: <br/> <ul> <li> de aanduiding dat het om een DICOM-bestand gaat en dat er een geschikte viewer nodig is; <li> een waarschuwing dat de bestandsgrootte groot kan zijn. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- | --- |
@@ -183,7 +183,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
-| 1. | Er wordt een visueel duidelijke foutmelding getoond bij het niet volledig tonen van een beeldenreeks in zowel de webviewer als DICOM-download. |
+| 1. | Er wordt een visueel duidelijke foutmelding getoond bij het niet volledig tonen van een beeldenreeks (serie) in zowel de webviewer als DICOM-download. |
 | 2. | In de foutmelding wordt opgenomen met wie de gebruiker contact kan opnemen. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
@@ -192,7 +192,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
-| 1. | Alle opgehaalde beelden van een serie worden in de juiste volgorde getoond of afgespeeld, zoals {{pagelink: TD, text: hier, anchor: RetrieveImagesRequestMessageWADORS}} beschreven in het technisch ontwerp. |
+| 1. | Alle opgehaalde beelden van een beeldenreeks (serie) worden in de juiste volgorde getoond of afgespeeld, zoals {{pagelink: TD, text: hier, anchor: RetrieveImagesRequestMessageWADORS}} beschreven in het technisch ontwerp. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- | --- |

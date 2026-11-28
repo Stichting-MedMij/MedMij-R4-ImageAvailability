@@ -80,9 +80,9 @@ Figuur 4 bevat een visuele weergave van hoe deze waarschuwing eruit zou kunnen k
 
 **Figuur 4: Voorbeeld van een waarschuwing met betrekking tot het downloaden van DICOM-bestanden**
 
-#### Niet volledig tonen van beeldenreeks
-Bij het niet volledig tonen van een beeldenreeks is het advies om de gebruiker hierop te attenderen. Figuur 5 bevat een visuele weergave van hoe deze waarschuwing er per niet getoond beeld van een beeldenreeks uit zou kunnen zien. De vermelde SOP-klasse in deze waarschuwing kan door terugkoppeling van de eindgebruiker naar de PGO-leverancier of zorgaanbieder gebruikt worden voor verder onderzoek naar weergavemogelijkheden van het betreffende beeld.
+#### Niet volledig tonen van beeldenreeks (serie)
+Bij het niet volledig tonen van een beeldenreeks (serie) is het advies om de gebruiker hierop te attenderen. Figuur 5 bevat een visuele weergave van hoe deze waarschuwing er per niet getoond beeld van een serie uit zou kunnen zien. De vermelde SOP-klasse in deze waarschuwing kan door terugkoppeling van de eindgebruiker naar de PGO-leverancier of zorgaanbieder gebruikt worden voor verder onderzoek naar weergavemogelijkheden van het betreffende beeld.
 
 {{render: guides/medmij-r4-image-availability-ig/images/Waarschuwing_onvolledige_beeldenreeks.png}}
 
-**Figuur 5: Voorbeeld van een waarschuwing bij niet tonen beeld uit beeldenreeks**
+**Figuur 5: Voorbeeld van een waarschuwing bij niet tonen beeld uit beeldenreeks (serie)**
