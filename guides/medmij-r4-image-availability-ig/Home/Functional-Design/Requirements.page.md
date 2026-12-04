@@ -5,13 +5,13 @@ topic: FunctioneleEisen
 # Functionele eisen
 
 ## Inleiding
-Deze functionele eisen zijn opgesteld voor de DVA's en PGO's in het kader van gegevensdienst Beeldbeschikbaarheid. De functionele eisen beschrijven de minimale eisen waaraan voldaan moet worden om deze gegevensdienst correct te ondersteunen. Hieraan moet door een DVA of PGO altijd worden voldaan om gekwalificeerd te worden voor de gegevensdienst.
+Deze functionele eisen zijn opgesteld voor de DVA's en PGO's in het kader van gegevensdienst Beeldbeschikbaarheid. Ze beschrijven de minimale eisen waaraan voldaan moet worden om deze gegevensdienst correct te ondersteunen. Hieraan moet door een DVA of PGO altijd worden voldaan om gekwalificeerd te worden voor de gegevensdienst.
 
 Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbeelden, text: weergavevoorbeelden}} opgesteld. De weergavevoorbeelden bestaan uit visuele richtlijnen en UX-voorbeelden die aangeven hoe deze functionaliteit patiëntvriendelijk kan worden gepresenteerd.
 
 ## Eisen voor DVA
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 1 | PGO-leverancier | Inzicht in de manier waarop rate limiting door de DVA is geconfigureerd | Een stabielere aansluiting op de DVA heb |
 
 | Acceptatiecriteria | Beschrijving |
@@ -21,7 +21,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 ## Eisen voor PGO
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 1 | Zorggebruiker | Zo vroeg mogelijk in het proces geattendeerd worden dat mijn beelden het beste bekeken kunnen worden op een computerscherm | Begrijp dat mijn beelden op een groot scherm duidelijker getoond en beter beoordeeld kunnen worden dan op een mobiel of tablet, en dat ik mijn beelden niet onnodig op een ongeschikt apparaat ophaal |
 
 | Acceptatiecriteria | Beschrijving |
@@ -30,7 +30,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 2. | In de melding wordt een advies beschreven om de beelden op een computerscherm te bekijken. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 2 | Zorggebruiker | Inzage hebben in mijn beschikbare beelden en verslagen | Altijd een actueel overzicht van de beelden en verslagen van mijn zorgaanbieder(s) heb |
 
 | Acceptatiecriteria | Beschrijving |
@@ -40,7 +40,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 3. | Als de titel van het beeld of verslag ontbreekt, dan wordt dit expliciet vermeld in de betreffende overzichtsregel. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 3 | Zorggebruiker | Geïnformeerd worden dat er een vertraging kan zitten op de vrijgave van de beelden en verslagen van mijn onderzoek | Duidelijkheid heb over de variërende tijdsduur in beschikbaarheid van mijn beelden en verslagen |
 
 | Acceptatiecriteria | Beschrijving |
@@ -48,7 +48,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 1. | Er wordt in het overzichtsscherm een visueel duidelijke melding getoond met daarin beschreven dat er een aantal dagen vertraging kan zitten op de vrijgave van de beelden en verslagen na onderzoeksdatum met een tijdsduur afhankelijk van betreffende zorgaanbieder(s). |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 4 | Zorggebruiker | Beelden in de webviewer bekijken | Geen DICOM-viewer op mijn apparaat hoef te downloaden |
 
 | Acceptatiecriteria | Beschrijving |
@@ -66,7 +66,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 11. | Bevat een serie naast andere instances een multiframe-instance, dan wordt deze als één beeld getoond, met een aanduiding dat het meerdere beelden bevat. De gebruiker kan de multiframe-instance openen om door de frames te navigeren en deze af te spelen, en keert bij het verlaten terug naar de serie. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 5 | Zorggebruiker | Verslagen kunnen bekijken via de browser | Geen PDF-software op mijn apparaat hoef te downloaden |
 
 | Acceptatiecriteria | Beschrijving |
@@ -76,7 +76,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 3. | De gebruiker kan in- en uitzoomen bij het bekijken van het verslag. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 6 | Zorggebruiker | In het overzicht van mijn beelden en verslagen direct zien welke documenten bij hetzelfde onderzoek horen | Direct zie wat er per onderzoek beschikbaar is en mijn uitslag (beeld en verslag samen) kan interpreteren om goed voorbereid te zijn op een vervolgconsult |
 
 | Acceptatiecriteria | Beschrijving |
@@ -87,7 +87,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 4. | Bij elk onderzoek in het overzicht geven iconen of labels aan welke documenten beschikbaar zijn: een beeldicoon of -label als er alleen een beeld is, een verslagicoon of -label als er alleen een verslag is, en beide iconen of labels als er zowel een beeld als verslag beschikbaar zijn. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 7 | Zorggebruiker | Beelden en verslagen in het overzicht op chronologische volgorde van onderzoeksdatum zien | Ik niet hoef te sorteren om het juiste beeld te vinden |
 
 | Acceptatiecriteria | Beschrijving |
@@ -100,7 +100,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 6. | De sortering blijft behouden na openen en sluiten van een beeld of verslag. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 8 | Zorggebruiker | Beelden en verslagen van meerdere zorgaanbieders in één overzicht kunnen bekijken | Ik in één oogopslag kan zien bij welke zorgaanbieders ik ben geweest en welke beelden en verslagen daar zijn opgevraagd |
 
 | Acceptatiecriteria | Beschrijving |
@@ -109,7 +109,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 2. | Elk beeld en verslag in het overzicht toont duidelijk de naam van de zorgaanbieder waar het onderzoek heeft plaatsgevonden. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 9 | Zorggebruiker | Beelden en verslagen in het overzicht kunnen filteren op basis van onderzoeksdatum | Snel de juiste onderzoeken kan zien |
 
 | Acceptatiecriteria | Beschrijving |
@@ -121,7 +121,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 5. | De filtering blijft behouden na openen en sluiten van een beeld of verslag. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 10 | Zorggebruiker | Beelden en verslagen in het overzicht kunnen doorzoeken | Snel de juiste onderzoeken kan zien |
 
 | Acceptatiecriteria | Beschrijving |
@@ -132,7 +132,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 4. | De zoekterm wordt niet hoofdlettergevoelig behandeld (i.e. zoeken is case insensitive). |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 11 | Zorggebruiker | Beelden kunnen downloaden in het originele bestandsformaat via een knop in mijn PGO | Zelf beschikking heb over mijn beelden en deze kan delen met andere zorgverleners of bewaren voor mijn eigen administratie |
 
 | Acceptatiecriteria | Beschrijving |
@@ -142,7 +142,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 3. | Wanneer de gebruiker kiest voor het originele formaat (DICOM), wordt een melding getoond met: <br/> <ul> <li> de aanduiding dat het om een DICOM-bestand gaat en dat er een geschikte viewer nodig is; <li> een waarschuwing dat de bestandsgrootte groot kan zijn. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 12 | Zorggebruiker | Verslagen van beelden kunnen downloaden via een knop in mijn PGO | Zelf beschikking heb over mijn verslagen |
 
 | Acceptatiecriteria | Beschrijving |
@@ -152,7 +152,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 3. | Na het klikken op de downloadknop ontvangt de gebruiker visuele feedback, bijvoorbeeld een melding 'Download gestart' of 'Verslag opgeslagen'. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 13 | Zorggebruiker | Beelden en verslagen in het overzicht kunnen filteren op basis van zorgaanbieder | Ik snel gegevens van een specifieke zorgverlener kan bekijken |
 
 | Acceptatiecriteria | Beschrijving |
@@ -162,7 +162,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 3. | In het overzicht is voor ieder beeld en verslag duidelijk aangegeven welke zorgaanbieder het heeft aangeleverd. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 14 | Zorggebruiker | Bij het beeld en verslag de betrokken zorgverlener(s) zien indien beschikbaar gesteld door de zorgaanbieder | Weet welke zorgverlener verantwoordelijk is voor de informatie |
 
 | Acceptatiecriteria | Beschrijving |
@@ -170,7 +170,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 1. | Bij elk beeld of verslag wordt de beschikbaar gestelde naam en/of het specialisme van de uitvoerende zorgverlener (bbs-dataelement-187) getoond. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 15 | Zorggebruiker | Geattendeerd worden op het risico van mogelijke onjuiste interpretatie van de beelden en verslagen | Een zo juist mogelijke interpretatie van de beelden en verslagen heb |
 
 | Acceptatiecriteria | Beschrijving |
@@ -178,7 +178,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 1. | Er wordt in het overzichtsscherm van beelden en verslagen eenmalig de volgende disclaimer getoond: <br/> <br/> *Uw behandelend specialist heeft de beelden of de uitslag misschien nog niet bekeken of met u besproken.* <br/> *De informatie kan soms moeilijk te begrijpen zijn.* <br/> *Zonder extra uitleg kunt u de informatie verkeerd begrijpen.* <br/> *Bespreek uw vragen met uw behandelend specialist.* |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 16 | Zorggebruiker | Geattendeerd worden wanneer een beeldenreeks niet volledig wordt getoond | Begrijp dat er een beeld ontbreekt en door de onvolledigheid van de beschikbare informatie er een risico is op onjuiste interpretatie |
 
 | Acceptatiecriteria | Beschrijving |
@@ -187,7 +187,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 2. | In de foutmelding wordt opgenomen met wie de gebruiker contact kan opnemen. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 17 | Zorggebruiker | Dat beelden die onderdeel uitmaken van dezelfde serie in de juiste volgorde worden getoond | Een dergelijke reeks van beelden correct kan interpreteren |
 
 | Acceptatiecriteria | Beschrijving |
@@ -195,7 +195,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 1. | Alle opgehaalde beelden van een beeldenreeks (serie) worden in de juiste volgorde getoond of afgespeeld, zoals {{pagelink: TD, text: hier, anchor: RetrieveImagesRequestMessageWADORS}} beschreven in het technisch ontwerp. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 18 | Zorggebruiker | Dat frames die onderdeel uitmaken van hetzelfde beeld op de juiste volgorde worden getoond | Een dergelijk beeld correct kan interpreteren |
 
 | Acceptatiecriteria | Beschrijving |

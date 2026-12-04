@@ -15,9 +15,7 @@ De weergavevoorbeelden hebben als doel om duidelijke handvatten te bieden voor e
 Naast de weergavevoorbeelden zijn ook {{pagelink: FunctioneleEisen, text: functionele eisen}} opgesteld. De functionele eisen bevatten de minimale eisen waaraan een DVA en PGO moeten voldoen en de weergavevoorbeelden bestaan daaropvolgend uit visuele en UX-uitwerkingen die aangeven hoe deze functionaliteit patiëntvriendelijk kan worden gepresenteerd.
 
 ## Weergave in PGO
-Het inloggen en authenticeren bij de zorgaanbieder is niet opgenomen in deze weergavevoorbeelden.
-
-Nadat de gebruiker één of meerdere zorgaanbieders heeft gekozen waar de beschikbare beelden en verslagen opgehaald moeten worden, kan de gebruiker vanuit het hoofdmenu navigeren naar het overzichtsscherm waar de beelden en verslagen kunnen worden opgehaald.
+Nadat de gebruiker beschikbare beelden en verslagen heeft opgehaald bij één of meerdere zorgaanbieders, kan de gebruiker vanuit het hoofdmenu navigeren naar het overzichtsscherm waar de beelden en verslagen kunnen worden bekeken.
 
 ### Overzichtsscherm beelden en verslagen
 Het overzichtsscherm bevat het overzicht van de beelden en verslagen die door de gebruiker in de PGO kunnen worden ingezien. De figuur hieronder is een voorbeeld van hoe dit overzicht zou kunnen worden weergegeven. Een PGO is vrij om onderstaande weergave te ondersteunen of zelf een weergave te maken. 
