@@ -16,6 +16,7 @@
 | FHIR artifacts        | In bbs-DocumentReference, the procedure type is now conveyed in the optional slice `.context.event[procedureType]`, with a *required* binding to the Verrichtingenthesaurus. The binding and the mappings to ProcedureType and typeCode on `.type` have been removed. | [DOSINZAGE2-1369](https://medmij.atlassian.net/browse/DOSINZAGE2-1369) |
 | FHIR artifacts        | The invariants bbs-DocumentReference-4 and bbs-DocumentReference-5 have been added to bbs-DocumentReference. They require exactly one of the two LOINC codes on `.type`, and a `.category` that matches `.type`. | [DOSINZAGE2-1369](https://medmij.atlassian.net/browse/DOSINZAGE2-1369) |
 | Test material         | A test case with an encapsulated PDF has been added. | [DOSINZAGE2-1119](https://medmij.atlassian.net/browse/DOSINZAGE2-1119) |
+| Test material         | In all DocumentReference instances, `.type` now contains the LOINC code 18748-4 (imaging study) or 85430-7 (imaging report), and the procedure type has been moved to `.context.event[procedureType]`. | [DOSINZAGE2-1370](https://medmij.atlassian.net/browse/DOSINZAGE2-1370) |
 
 ## 1.0.0-rc.2
 

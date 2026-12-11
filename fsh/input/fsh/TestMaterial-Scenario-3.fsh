@@ -7,7 +7,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.225370106192817013781822914585593250010" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-De-Graaff) "de Graaff"
@@ -24,6 +24,7 @@ Usage: #example
     * creation = "2020-03-03T12:00:00+01:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
   * event[modality] = $DCM#OT "Other Modality" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2020-03-03" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V6 "Algemeen ziekenhuis" // Zorgaanbieder.OrganisatieType

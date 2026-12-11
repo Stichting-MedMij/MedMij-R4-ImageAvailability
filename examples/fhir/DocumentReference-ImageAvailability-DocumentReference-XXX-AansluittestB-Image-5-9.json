@@ -25,12 +25,11 @@
   "type": {
     "coding": [
       {
-        "code": "OTH",
-        "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-        "display": "Other"
+        "code": "18748-4",
+        "system": "http://loinc.org",
+        "display": "Diagnostic imaging study"
       }
-    ],
-    "text": "echografie van thorax"
+    ]
   },
   "subject": {
     "reference": "Patient/ImageAvailability-Patient-XXX-Aansluittest-B",
@@ -75,6 +74,16 @@
   ],
   "context": {
     "event": [
+      {
+        "coding": [
+          {
+            "code": "OTH",
+            "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+            "display": "Other"
+          }
+        ],
+        "text": "echografie van thorax"
+      },
       {
         "coding": [
           {
