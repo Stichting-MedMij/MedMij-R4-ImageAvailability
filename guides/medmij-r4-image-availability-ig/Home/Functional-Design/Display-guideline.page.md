@@ -25,7 +25,7 @@ Het overzichtsscherm bevat het overzicht van de beelden en verslagen die door de
 **Figuur 1: Voorbeeld van een overzicht**
 
 ### Detailscherm beeld
-Als de gebruiker een specifiek beeld in het overzicht selecteert en vanuit daar opent, wordt een detailscherm van het betreffende beeld aan de gebruiker getoond. De beeld-viewer wordt geopend in de browser of als programma/app in de PGO.
+Als de gebruiker een specifiek beeld in het overzicht selecteert en vanuit daar opent, wordt een detailscherm van het betreffende beeld aan de gebruiker getoond. De beeld-viewer wordt geopend in de browser of als programma/app in de PGO. Bevat het beeldonderzoek een PDF-document, dan wordt dit geopend zoals beschreven bij Detailscherm verslag.
 
 {{render: guides/medmij-r4-image-availability-ig/images/Voorbeeld beeld.png}}
 
