@@ -71,6 +71,20 @@
             "human": "For an image or series of images the modalities are specified.",
             "expression": "category.coding.where(system = 'urn:oid:1.3.6.1.4.1.19376.1.2.6.1' and code = 'IMAGES').exists() implies context.event.coding.where(system = 'http://dicom.nema.org/resources/ontology/DCM').exists()",
             "source": "http://medmij.nl/fhir/StructureDefinition/bbs-DocumentReference"
+          },
+          {
+            "key": "bbs-DocumentReference-4",
+            "severity": "error",
+            "human": "Either a document type for an image or a report is present.",
+            "expression": "type.coding.where(system = 'http://loinc.org' and code = '18748-4').exists() xor type.coding.where(system = 'http://loinc.org' and code = '85430-7').exists()",
+            "source": "http://medmij.nl/fhir/StructureDefinition/bbs-DocumentReference"
+          },
+          {
+            "key": "bbs-DocumentReference-5",
+            "severity": "error",
+            "human": "The category matches the document type: IMAGES for 18748-4, REPORTS for 85430-7.",
+            "expression": "(type.coding.where(system = 'http://loinc.org' and code = '18748-4').exists() implies category.coding.where(system = 'urn:oid:1.3.6.1.4.1.19376.1.2.6.1' and code = 'IMAGES').exists()) and (type.coding.where(system = 'http://loinc.org' and code = '85430-7').exists() implies category.coding.where(system = 'urn:oid:1.3.6.1.4.1.19376.1.2.6.1' and code = 'REPORTS').exists())",
+            "source": "http://medmij.nl/fhir/StructureDefinition/bbs-DocumentReference"
           }
         ],
         "mapping": [
@@ -125,27 +139,52 @@
       {
         "id": "DocumentReference.type",
         "path": "DocumentReference.type",
-        "short": "ProcedureType / TypeCode",
-        "definition": "* Description of the procedure and/or the performed imaging study (e.g. CT thorax, MRI knee, ultrasonography of breast, X-ray).\n* The code specifying the precise kind of document (e.g. Pulmonary History and Physical, Discharge Summary, Ultrasound Report).",
-        "comment": "The value set bound to this element is a thesaurus managed, owned and distributed by DHD (namely the Verrichtingenthesaurus (VT)). Every concept in the VT is linked to a unique SNOMED concept, but it is no SNOMED reference set, and in particular it is not published on the SNOMED browsers. In order to retrieve the contents of the VT, authorized access is required.\n\nThe XDS metadata element typeCode, which normally contains the precise type of document, is mapped on `.type` in [core FHIR](https://hl7.org/fhir/R4/documentreference-mappings.html#xds). In XDS-I, and consequently, the Nictiz IG, the typeCode element is used to indicate the procedure type instead. Even though `.context.event` is better suited to convey the procedure type from a FHIR perspective, the core FHIR mapping between typeCode and `.type` is retained.",
-        "alias": [
-          "VerrichtingType"
-        ],
-        "binding": {
-          "strength": "extensible",
-          "valueSet": "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.133.11.1--20230808113539"
+        "short": "Kind of document: imaging study or imaging report",
+        "definition": "The code specifying the precise kind of document: the manifest (DICOM KOS) of an imaging study, or an imaging report.",
+        "comment": "`.type` contains exactly one of two fixed LOINC codes, possibly alongside other codings:\n* 18748-4 for an imaging study manifest (DICOM KOS);\n* 85430-7 for an imaging report.\n\nThese are the codes the European imaging profiles prescribe: [EU-MADO DICOM KOS DocumentReference](https://hl7.eu/fhir/imaging-manifest/en/StructureDefinition-EuMadoDicomKosDocumentReference.html) uses 18748-4 and [Imaging Report DocumentReference](https://hl7.eu/fhir/imaging/en/StructureDefinition-DocumentReferenceImagingReport.html) uses 85430-7.\n\n`.category` currently conveys the same distinction with the IHE classCodes IMAGES and REPORTS. Invariant bbs-DocumentReference-5 requires `.type` and `.category` to match.\n\nThis deviates from the Nictiz BBS 1.0 standard. There, following XDS-I, the XDS typeCode conveys the procedure type from the Verrichtingenthesaurus (VT), and the core FHIR mapping puts typeCode on `.type`. In this profile, `.type` only conveys the kind of document. When DocumentReferences are derived from BBS 1.0 XDS metadata, typeCode maps to `.context.event[procedureType]`, not to `.type`."
+      },
+      {
+        "id": "DocumentReference.type.coding",
+        "path": "DocumentReference.type.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
         },
-        "mapping": [
-          {
-            "identity": "bbs-dataset-100-alpha2-20240208",
-            "map": "bbs-dataelement-176",
-            "comment": "ProcedureType"
-          },
-          {
-            "identity": "ihexds-dataset-2024-20220712",
-            "map": "ihexds-dataelement-28",
-            "comment": "typeCode"
-          }
+        "min": 1
+      },
+      {
+        "id": "DocumentReference.type.coding:images",
+        "path": "DocumentReference.type.coding",
+        "sliceName": "images",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "code": "18748-4",
+          "system": "http://loinc.org"
+        },
+        "condition": [
+          "bbs-DocumentReference-4",
+          "bbs-DocumentReference-5"
+        ]
+      },
+      {
+        "id": "DocumentReference.type.coding:reports",
+        "path": "DocumentReference.type.coding",
+        "sliceName": "reports",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "code": "85430-7",
+          "system": "http://loinc.org"
+        },
+        "condition": [
+          "bbs-DocumentReference-4",
+          "bbs-DocumentReference-5"
         ]
       },
       {
@@ -187,7 +226,8 @@
         },
         "condition": [
           "bbs-DocumentReference-1",
-          "bbs-DocumentReference-2"
+          "bbs-DocumentReference-2",
+          "bbs-DocumentReference-5"
         ]
       },
       {
@@ -201,7 +241,8 @@
           "system": "urn:oid:1.3.6.1.4.1.19376.1.2.6.1"
         },
         "condition": [
-          "bbs-DocumentReference-1"
+          "bbs-DocumentReference-1",
+          "bbs-DocumentReference-5"
         ]
       },
       {
@@ -603,6 +644,30 @@
             "identity": "ihexds-dataset-2024-20220712",
             "map": "ihexds-dataelement-12",
             "comment": "eventCodeList"
+          }
+        ]
+      },
+      {
+        "id": "DocumentReference.context.event:procedureType",
+        "path": "DocumentReference.context.event",
+        "sliceName": "procedureType",
+        "short": "ProcedureType",
+        "definition": "Description of the procedure and/or the performed imaging study (e.g. CT thorax, MRI knee, ultrasonography of breast, X-ray).",
+        "comment": "The value set bound to this element is a thesaurus managed, owned and distributed by DHD (namely the Verrichtingenthesaurus (VT)). Every concept in the VT is linked to a unique SNOMED concept, but it is no SNOMED reference set, and in particular it is not published on the SNOMED browsers. In order to retrieve the contents of the VT, authorized access is required.\n\nIn the logical model, ProcedureType is required (1..1) for the timeline. In this profile the slice is optional, because many sources cannot provide a VT code.\n\nThe slice is recognized by its binding to the VT. A procedure that is only coded otherwise, for example with a local code, does not match the slice and is conveyed in the open part of `.context.event`.\n\nIn the Nictiz BBS 1.0 standard, the procedure type is conveyed in the XDS typeCode, which core FHIR maps to `.type`. In this profile, `.type` only conveys the kind of document.",
+        "alias": [
+          "VerrichtingType"
+        ],
+        "min": 0,
+        "max": "1",
+        "binding": {
+          "strength": "required",
+          "valueSet": "http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.133.11.1--20230808113539"
+        },
+        "mapping": [
+          {
+            "identity": "bbs-dataset-100-alpha2-20240208",
+            "map": "bbs-dataelement-176",
+            "comment": "ProcedureType"
           }
         ]
       },
