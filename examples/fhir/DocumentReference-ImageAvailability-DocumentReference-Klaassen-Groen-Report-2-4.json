@@ -25,9 +25,9 @@
   "type": {
     "coding": [
       {
-        "code": "OTH",
-        "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-        "display": "Other"
+        "code": "85430-7",
+        "system": "http://loinc.org",
+        "display": "Diagnostic imaging report - example sections and entries"
       }
     ]
   },
@@ -73,6 +73,17 @@
     }
   ],
   "context": {
+    "event": [
+      {
+        "coding": [
+          {
+            "code": "OTH",
+            "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+            "display": "Other"
+          }
+        ]
+      }
+    ],
     "period": {
       "start": "2020-08-10"
     },

@@ -7,7 +7,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.98685467489423581429980749441050035880" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -24,6 +24,7 @@ Usage: #example
     * creation = "2024-08-22T16:45:42+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
   * event[modality] = $DCM#CT "Computed Tomography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2024-08-22" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V6 "Algemeen ziekenhuis" // Zorgaanbieder.OrganisatieType
@@ -48,7 +49,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.98689969643066273416183602755420758806" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -65,6 +66,7 @@ Usage: #example
     * creation = "2025-01-17T08:44:35+01:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
   * event[modality] = $DCM#CT "Computed Tomography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-01-17" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V6 "Algemeen ziekenhuis" // Zorgaanbieder.OrganisatieType
@@ -89,9 +91,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.5736788717031364046150233872058022718" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type
-  * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
-  * text = "CR Bekken + heup(en)" // Procedure Code Sequence > Code Meaning
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -108,6 +108,9 @@ Usage: #example
     * creation = "2025-02-25T13:53:00+01:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType]
+    * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+    * text = "CR Bekken + heup(en)" // Procedure Code Sequence > Code Meaning
   * event[modality][0] = $DCM#OT "Other Modality" // Onderzoek.Beeldinformatie.Modaliteit
   * event[modality][1] = $DCM#CR "Computed Radiography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-02-25" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
@@ -133,9 +136,7 @@ Usage: #example
   * system = $URI
   * value = "urn:uuid:cc9008c2-8a08-457e-a928-c42d43b1efb7" // document uniqueId | Onderzoek.Verslaginformatie.VerslaginformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type
-  * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
-  * text = "CR Bekken + heup(en)" // Procedure Code Sequence > Code Meaning
+* type = $LOINC#85430-7 "Diagnostic imaging report - example sections and entries" // geen mapping naar dataset
 * category
   * coding[reports] = $XDSClassCode#REPORTS "Reports" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -152,6 +153,9 @@ Usage: #example
     * creation = "2025-02-25T14:07:00+01:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $FormatCode#urn:ihe:rad:PDF // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType]
+    * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+    * text = "CR Bekken + heup(en)" // Procedure Code Sequence > Code Meaning
   * period.start = "2025-02-25" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V6 "Algemeen ziekenhuis" // Zorgaanbieder.OrganisatieType
   * practiceSetting = $SCT#394734003 "Radiological specialties" // Overgenomen uit de Nictiz IG, moet mogelijk specifieker
@@ -181,9 +185,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.150606558103072029784566806744418491720" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type
-  * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
-  * text = "CR THORAX" // Procedure Code Sequence > Code Meaning
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -200,6 +202,9 @@ Usage: #example
     * creation = "2025-09-02T08:36:00+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType]
+    * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+    * text = "CR THORAX" // Procedure Code Sequence > Code Meaning
   * event[modality] = $DCM#DX "Digital Radiography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-09-02" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
@@ -224,7 +229,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.150599066413166673819115182759068623778" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $SCT#386831001 "gastroscopie" // Onderzoek.Verrichting.VerrichtingType | use the SNOMED CT display name of the procedure code sequence in (0008,1032)
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -241,6 +246,7 @@ Usage: #example
     * creation = "2017-04-14T17:54:20+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $SCT#386831001 "gastroscopie" // Onderzoek.Verrichting.VerrichtingType | use the SNOMED CT display name of the procedure code sequence in (0008,1032)
   * event[modality] = $DCM#ES "Endoscopy" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2017-04-14" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V6 "Algemeen ziekenhuis" // Zorgaanbieder.OrganisatieType
@@ -265,7 +271,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.299189956795323170040878896967724638182" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $SCT#89846007 "orthopantomografie" // Onderzoek.Verrichting.VerrichtingType | tag (0008,1032) afwezig
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -282,6 +288,7 @@ Usage: #example
     * creation = "2022-11-04T10:27:00+01:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $SCT#89846007 "orthopantomografie" // Onderzoek.Verrichting.VerrichtingType | tag (0008,1032) afwezig
   * event[modality] = $DCM#CR "Computed Radiography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2022-11-04" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
@@ -306,7 +313,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.248079036533563831387504106862601127541" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -323,6 +330,7 @@ Usage: #example
     * creation = "2025-02-05T10:56:00+01:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
   * event[modality] = $DCM#XA "X-Ray Angiography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-02-05" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
@@ -347,9 +355,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.220898900706959638015881319843209781157" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type
-  * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
-  * text = "CT van thorax" // Procedure Code Sequence > Code Meaning
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -366,6 +372,9 @@ Usage: #example
     * creation = "2025-02-05T11:00:00+01:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType]
+    * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+    * text = "CT van thorax" // Procedure Code Sequence > Code Meaning
   * event[modality] = $DCM#CT "Computed Tomography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-02-05" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
@@ -390,9 +399,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.233721447186178566629253945530832235048" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type
-  * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
-  * text = "echografie van thorax" // Procedure Code Sequence > Code Meaning
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -409,6 +416,9 @@ Usage: #example
     * creation = "2025-02-05T11:04:00+01:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType]
+    * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+    * text = "echografie van thorax" // Procedure Code Sequence > Code Meaning
   * event[modality] = $DCM#US "Ultrasound" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-02-05" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
@@ -433,9 +443,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.95966818745833947741618595219711037190" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type
-  * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
-  * text = "MG MAMMOGRAFIE" // Procedure Code Sequence > Code Meaning
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -452,6 +460,9 @@ Usage: #example
     * creation = "2025-09-02T15:50:00+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType]
+    * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+    * text = "MG MAMMOGRAFIE" // Procedure Code Sequence > Code Meaning
   * event[modality] = $DCM#MG "Mammography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-09-02" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
@@ -476,7 +487,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.307449147627356852524957366186549952381" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -493,6 +504,7 @@ Usage: #example
     * creation = "2025-09-02T08:02:00+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
   * event[modality] = $DCM#MR "Magnetic Resonance" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-09-02" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
@@ -517,7 +529,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.175209346284073273900540986423954919243" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -534,6 +546,7 @@ Usage: #example
     * creation = "2025-09-11T09:35:30+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
   * event[modality] = $DCM#ECG "Electrocardiography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-09-11" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
@@ -558,7 +571,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.330111262929410421071085714147237434458" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -575,6 +588,7 @@ Usage: #example
     * creation = "2011-01-01T14:06:06+01:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
   * event[modality] = $DCM#MR "Magnetic Resonance" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2011-01-01" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
@@ -599,7 +613,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.8155354506839150953620648368106652370" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -614,6 +628,7 @@ Usage: #example
     * creation = "2006-12-19T11:11:54+01:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
   * event[modality] = $DCM#CT "Computed Tomography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2006-12-19" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
@@ -638,9 +653,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.116761086889095445112420115394215297755" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type
-  * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
-  * text = "MG Mammadiagnostiek poli controle" // Procedure Code Sequence > Code Meaning
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -657,6 +670,9 @@ Usage: #example
     * creation = "2025-09-22T14:08:00+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType]
+    * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+    * text = "MG Mammadiagnostiek poli controle" // Procedure Code Sequence > Code Meaning
   * event[modality] = $DCM#MG "Mammography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-09-22" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V6 "Algemeen ziekenhuis" // Zorgaanbieder.OrganisatieType
@@ -681,9 +697,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.294345119309672963947070671061734905689" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type
-  * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
-  * text = "RF Slikfoto's" // Procedure Code Sequence > Code Meaning
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -700,6 +714,9 @@ Usage: #example
     * creation = "2025-09-22T14:13:00+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType]
+    * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+    * text = "RF Slikfoto's" // Procedure Code Sequence > Code Meaning
   * event[modality] = $DCM#RF "Radiofluoroscopy" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-09-22" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V6 "Algemeen ziekenhuis" // Zorgaanbieder.OrganisatieType
@@ -724,9 +741,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.337427242843909492698887129236242906414" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type
-  * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
-  * text = "MRI Kleine bekken" // Procedure Code Sequence > Code Meaning
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -743,6 +758,9 @@ Usage: #example
     * creation = "2025-09-22T14:11:00+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType]
+    * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+    * text = "MRI Kleine bekken" // Procedure Code Sequence > Code Meaning
   * event[modality] = $DCM#MR "Magnetic Resonance" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-09-22" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V6 "Algemeen ziekenhuis" // Zorgaanbieder.OrganisatieType
@@ -767,9 +785,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.110504336777711299355968964491341709663" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type
-  * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
-  * text = "CR Pols links" // Procedure Code Sequence > Code Meaning
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -786,6 +802,9 @@ Usage: #example
     * creation = "2025-09-22T14:06:00+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType]
+    * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+    * text = "CR Pols links" // Procedure Code Sequence > Code Meaning
   * event[modality] = $DCM#CR "Computed Radiography" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-09-22" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V6 "Algemeen ziekenhuis" // Zorgaanbieder.OrganisatieType
@@ -810,7 +829,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.234021917970851461164617206999255728356" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
@@ -826,6 +845,7 @@ Usage: #example
     * creation = "2025-09-02T08:07:00+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
   * event[modality] = $DCM#SR "Structured Report Document" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2025-09-02" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
