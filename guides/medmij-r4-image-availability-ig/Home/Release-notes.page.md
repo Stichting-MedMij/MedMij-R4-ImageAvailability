@@ -11,6 +11,7 @@
 | Functional design     | The display guideline (weergaverichtlijn) has been renamed to display examples (weergavevoorbeelden), to indicate in which way this document needs to be regarded for implementation. | [DOSINZAGE2-1262](https://medmij.atlassian.net/browse/DOSINZAGE2-1262) |
 | Technical design     | A fallback mechanism related to the order of the instances in a series has been described. | [DOSINZAGE2-1262](https://medmij.atlassian.net/browse/DOSINZAGE2-1262) |
 | Test material         | A test case with an encapsulated PDF has been added. | [DOSINZAGE2-1119](https://medmij.atlassian.net/browse/DOSINZAGE2-1119) |
+| Test material         | JSON representations have been added for all KOS (.dcm) objects. | [DOSINZAGE2-1260](https://medmij.atlassian.net/browse/DOSINZAGE2-1260) |
 
 ## 1.0.0-rc.2
 
