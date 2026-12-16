@@ -222,7 +222,7 @@ or, equivalently:
 GET [RetrieveURL]/instances/[SOPInstanceUID]/frames/[FrameIndex]
 ```
 
-where `[FrameIndex]` attains the values 1, 2, 3, ..., consecutively. Since the total number of frames cannot be derived from the KOS document (as a KOS document does not include DICOM tag `(0028,0008)`, i.e. the Number of Frames), the PHR SHALL attempt consecutive requests with increasing frame index until an HTTP error code is returned, indicating that no additional frames exist. Examples of such error codes are HTTP 404 (Not Found) and 416 (Range Not Satisfiable). If the error is returned on the request with `[FrameIndex]` equal to *n*, the PHR SHALL assume that the frame with index *n-1* is the final valid frame for that instance.
+where `[FrameIndex]` attains the values 1, 2, 3, ..., consecutively, with the Accept header for frame requests in Table 10. Since the total number of frames cannot be derived from the KOS document (as a KOS document does not include DICOM tag `(0028,0008)`, i.e. the Number of Frames), the PHR SHALL attempt consecutive requests with increasing frame index until an HTTP error code is returned, indicating that no additional frames exist. Examples of such error codes are HTTP 404 (Not Found) and 416 (Range Not Satisfiable). If the error is returned on the request with `[FrameIndex]` equal to *n*, the PHR SHALL assume that the frame with index *n-1* is the final valid frame for that instance.
 
 If the very first request (i.e. the request containing `/frames/1`) fails, the PHR SHALL treat the instance as a single-frame image and follow the image retrieval approach described in the {{pagelink: TD, text: previous subsection, anchor: RetrieveSingleFrameImage}}.
 
@@ -245,9 +245,11 @@ If Number of Frames is greater than 1, the PHR then iteratively executes HTTP GE
 GET [RetrieveURL]/instances/[SOPInstanceUID]/frames/[FrameIndex]
 ```
 
-where `[FrameIndex]` attains the values 1, 2, 3, ..., Number of Frames, consecutively.
+where `[FrameIndex]` attains the values 1, 2, 3, ..., Number of Frames, consecutively, with the Accept header for frame requests in Table 10.
 
 If Number of Frames is equal to 1 or if Number of Frames is missing, the PHR SHALL treat the instance as a single-frame image and follow the image retrieval approach described in the {{pagelink: TD, text: previous subsection, anchor: RetrieveSingleFrameImage}}.
+
+Note: for both methods, a frame request without `/rendered` returns the pixel data of the frame only, not a complete DICOM instance. To display a frame without decoding the pixel data, the PHR can add `/rendered` to the frame request (see Table 10).
 
 **Supported SOP classes and WADO-RS requests** <br/>
 The table below indicates the minimal set of SOP classes that SHALL be supported. If, for a certain series in the sequence, a SOP Class UID is present in DICOM tag `(0008,1150)` other than those specified below, the PHR MAY still retrieve the corresponding image, but is not required to do so.
@@ -279,11 +281,12 @@ The table below indicates the minimal set of SOP classes that SHALL be supported
 
 **<a name="SupportedSOPClasses"></a> Table 9: Supported SOP classes**
 
-The PHR SHALL provide an HTTP Accept header to indicate the preferred MIME type, such that the XIS can provide the (image) instance in the preferred format. The table below indicates which MIME types as value of the Accept header SHALL be supported by the XIS, as well as the corresponding WADO-RS request (both forms) that needs to be executed by the PHR.
+The PHR SHALL provide an HTTP Accept header to indicate the preferred MIME type, such that the XIS can provide the (image) instance in the preferred format. The table below indicates which MIME types as value of the Accept header SHALL be supported by the XIS, as well as the corresponding WADO-RS request (both forms) that needs to be executed by the PHR. MIME types marked as optional MAY be supported by the XIS; a PHR that uses them SHALL fall back to the required MIME type when the XIS does not support them (e.g. when it responds with HTTP 406 Not Acceptable).
 
 | WADO-RS request | Accept header |
 | --- | --- |
-| `GET [RetrieveURL]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}` | *application/dicom* |
+| `GET [RetrieveURL]/instances/[SOPInstanceUID]` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]` | *multipart/related; type="application/dicom"* (required) <br/> *application/dicom* (optional) |
+| `GET [RetrieveURL]/instances/[SOPInstanceUID]/frames/[FrameIndex]` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]/frames/[FrameIndex]` | *multipart/related; type="application/octet-stream"* (required) <br/> Compressed pixel data media types, e.g. *multipart/related; type="image/jpeg"* (optional) |
 | `GET [RetrieveURL]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}/rendered` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}/rendered` | *image/jpeg* |
 
 **Table 10: Supported WADO-RS requests**
