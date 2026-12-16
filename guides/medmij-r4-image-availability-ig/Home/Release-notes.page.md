@@ -10,6 +10,7 @@
 | Functional design     | The display guideline has been finetuned/updated. In particular, the two display scenarios of the overview (i.e. table view and timeline) have been combined. A new example of the image and report overview screen has been included, as well as a new warning message for DICOM downloads. | [DOSINZAGE2-1169](https://medmij.atlassian.net/browse/DOSINZAGE2-1169), [DOSINZAGE2-1262](https://medmij.atlassian.net/browse/DOSINZAGE2-1262) |
 | Functional design     | The display guideline (weergaverichtlijn) has been renamed to display examples (weergavevoorbeelden), to indicate in which way this document needs to be regarded for implementation. | [DOSINZAGE2-1262](https://medmij.atlassian.net/browse/DOSINZAGE2-1262) |
 | Technical design     | A fallback mechanism related to the order of the instances in a series has been described. | [DOSINZAGE2-1262](https://medmij.atlassian.net/browse/DOSINZAGE2-1262) |
+| Technical design      | Table 10 has been extended: SOP classes that are rendered as PDF (Encapsulated PDF Storage, the SR SOP classes and 12-lead ECG Waveform Storage) are retrieved with Accept header *application/pdf*. Guidance on retrieving these documents as a whole, without frame selection, has been added. | [DOSINZAGE2-1403](https://medmij.atlassian.net/browse/DOSINZAGE2-1403), [DOSINZAGE2-1274](https://medmij.atlassian.net/browse/DOSINZAGE2-1274) |
 | Test material         | A test case with an encapsulated PDF has been added. | [DOSINZAGE2-1119](https://medmij.atlassian.net/browse/DOSINZAGE2-1119) |
 
 ## 1.0.0-rc.2
