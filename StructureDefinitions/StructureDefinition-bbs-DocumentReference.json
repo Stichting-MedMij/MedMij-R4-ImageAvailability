@@ -288,11 +288,12 @@
         "sliceName": "location",
         "short": "Location",
         "definition": "The healthcare center where the procedure was, is or will be carried out.",
+        "comment": "In the logical model, Location is required exactly once (1..1) for the timeline. In this profile the slice allows more than one occurrence (1..*), because sources do not always provide exactly one location. At least one location is always required.",
         "alias": [
           "Locatie"
         ],
         "min": 1,
-        "max": "1",
+        "max": "*",
         "type": [
           {
             "code": "Reference",
