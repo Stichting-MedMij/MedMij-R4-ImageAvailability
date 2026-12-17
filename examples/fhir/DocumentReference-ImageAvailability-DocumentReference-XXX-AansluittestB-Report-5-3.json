@@ -25,12 +25,11 @@
   "type": {
     "coding": [
       {
-        "code": "OTH",
-        "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
-        "display": "Other"
+        "code": "85430-7",
+        "system": "http://loinc.org",
+        "display": "Diagnostic imaging report - example sections and entries"
       }
-    ],
-    "text": "CR Bekken + heup(en)"
+    ]
   },
   "subject": {
     "reference": "Patient/ImageAvailability-Patient-XXX-Aansluittest-B",
@@ -74,6 +73,18 @@
     }
   ],
   "context": {
+    "event": [
+      {
+        "coding": [
+          {
+            "code": "OTH",
+            "system": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+            "display": "Other"
+          }
+        ],
+        "text": "CR Bekken + heup(en)"
+      }
+    ],
     "period": {
       "start": "2025-02-25"
     },
