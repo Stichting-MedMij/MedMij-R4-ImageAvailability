@@ -1,5 +1,7 @@
 # Scenario 5
 
+This scenario tests studies from clinical practice with a wide range of SOP classes, both within and outside the minimal set of supported SOP classes.
+
 ## Patient data
 
 | Scenario 5 | |
@@ -45,6 +47,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.3.12.2.1107.5.1.7.130290.30000024082216430327200000003 |
 
+**DICOM content of scenario 5.1**
+
+The KOS object of this study references 2 series with 223 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| CT Image Storage | 1.2.840.10008.5.1.4.1.1.2 | Display | 2 | 223 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 5.2 | |
 | --- | --- |
 | ProcedureStartDate | 17-01-2025 |
@@ -75,6 +85,15 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.3.12.2.1107.5.1.7.130290.30000025011708292397300000003 |
+
+**DICOM content of scenario 5.2**
+
+The KOS object of this study references 2 series with 73 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| CT Image Storage | 1.2.840.10008.5.1.4.1.1.2 | Display | 1 | 72 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Secondary Capture Image Storage | 1.2.840.10008.5.1.4.1.1.7 | Display | 1 | 1 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
 
 | Scenario 5.3 | |
 | --- | --- |
@@ -107,6 +126,17 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.752.24.7.3059655634.36522 |
 
+**DICOM content of scenario 5.3**
+
+The KOS object of this study references 6 series with 6 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Encapsulated PDF Storage | 1.2.840.10008.5.1.4.1.1.104.1 | Display (PDF) | 1 | 1 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Secondary Capture Image Storage | 1.2.840.10008.5.1.4.1.1.7 | Display | 2 | 2 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Computed Radiography Image Storage | 1.2.840.10008.5.1.4.1.1.1 | Display | 2 | 2 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| X-Ray Radiation Dose SR Storage | 1.2.840.10008.5.1.4.1.1.88.67 | Display optional; otherwise message | 1 | 1 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 5.4 | |
 | --- | --- |
 | ProcedureStartDate | 02-09-2025 |
@@ -137,6 +167,15 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.40.0.13.1.309496748046569320805636965993460666632 |
+
+**DICOM content of scenario 5.4**
+
+The KOS object of this study references 5 series with 5 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Digital X-Ray Image Storage – For Presentation | 1.2.840.10008.5.1.4.1.1.1.1 | Display | 4 | 4 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Encapsulated PDF Storage | 1.2.840.10008.5.1.4.1.1.104.1 | Display (PDF) | 1 | 1 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
 
 | Scenario 5.5 | |
 | --- | --- |
@@ -169,6 +208,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.276.0.50.10201000171.1821207.15297928.15756 |
 
+**DICOM content of scenario 5.5**
+
+The KOS object of this study references 1 series with 6 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| VL Endoscopic Image Storage | 1.2.840.10008.5.1.4.1.1.77.1.1 | Display | 1 | 6 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 5.6 | |
 | --- | --- |
 | ProcedureStartDate | 04-11-2022 |
@@ -199,6 +246,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.840.114350.2.408.2.798268.2.195735974.1 |
+
+**DICOM content of scenario 5.6**
+
+The KOS object of this study references 1 series with 1 instance in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Digital X-Ray Image Storage – For Presentation | 1.2.840.10008.5.1.4.1.1.1.1 | Display | 1 | 1 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
 
 | Scenario 5.7 | |
 | --- | --- |
@@ -231,6 +286,15 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.40.0.13.1.69733758576694720070492648219173934289 |
 
+**DICOM content of scenario 5.7**
+
+The KOS object of this study references 27 series with 27 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| X-Ray Angiographic Image Storage | 1.2.840.10008.5.1.4.1.1.12.1 | Display | 26 | 26 | 1 to 58 (differs per instance) | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| X-Ray Radiation Dose SR Storage | 1.2.840.10008.5.1.4.1.1.88.67 | Display optional; otherwise message | 1 | 1 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 5.8 | |
 | --- | --- |
 | ProcedureStartDate | 05-02-2025 |
@@ -261,6 +325,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.40.0.13.1.138837531083422306522668993373321653689 |
+
+**DICOM content of scenario 5.8**
+
+The KOS object of this study references 8 series with 1242 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| CT Image Storage | 1.2.840.10008.5.1.4.1.1.2 | Display | 8 | 1242 | 1 <br/> 1 instance without pixel data | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
 
 | Scenario 5.9 | |
 | --- | --- |
@@ -293,6 +365,16 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.40.0.13.1.178957074549929243218633389655900449143 |
 
+**DICOM content of scenario 5.9**
+
+The KOS object of this study references 3 series with 12 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ultrasound Image Storage | 1.2.840.10008.5.1.4.1.1.6.1 | Display | 1 | 10 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Ultrasound Multi-frame Image Storage | 1.2.840.10008.5.1.4.1.1.3.1 | Display | 1 | 1 | 52 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Comprehensive SR Storage | 1.2.840.10008.5.1.4.1.1.88.33 | Display optional; otherwise message | 1 | 1 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 5.10 | |
 | --- | --- |
 | ProcedureStartDate | 02-09-2025 |
@@ -323,6 +405,16 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.40.0.13.1.122947418999141105980865839639187651261 |
+
+**DICOM content of scenario 5.10**
+
+The KOS object of this study references 10 series with 10 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Digital Mammography X-Ray Image Storage – For Presentation | 1.2.840.10008.5.1.4.1.1.1.2 | Display | 8 | 8 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Encapsulated PDF Storage | 1.2.840.10008.5.1.4.1.1.104.1 | Display (PDF) | 1 | 1 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| X-Ray Radiation Dose SR Storage | 1.2.840.10008.5.1.4.1.1.88.67 | Display optional; otherwise message | 1 | 1 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
 
 | Scenario 5.11 | |
 | --- | --- |
@@ -355,6 +447,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.40.0.13.1.68247088999053756731944807439344102682 |
 
+**DICOM content of scenario 5.11**
+
+The KOS object of this study references 10 series with 151 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| MR Image Storage | 1.2.840.10008.5.1.4.1.1.4 | Display | 10 | 151 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 5.12 | |
 | --- | --- |
 | ProcedureStartDate | 11-09-2025 |
@@ -385,6 +485,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 9.25.17032597195948003129503533750762258202 |
+
+**DICOM content of scenario 5.12**
+
+The KOS object of this study references 1 series with 1 instance in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| 12-lead ECG Waveform Storage | 1.2.840.10008.5.1.4.1.1.9.1.1 | Display optional; otherwise message | 1 | 1 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
 
 | Scenario 5.13 | |
 | --- | --- |
@@ -417,6 +525,16 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.3.46.670589.11.1.5.0.6560.2011072814060507000 |
 
+**DICOM content of scenario 5.13**
+
+The KOS object of this study references 24 series with 30 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Enhanced MR Image Storage | 1.2.840.10008.5.1.4.1.1.4.1 | Display | 6 | 6 | 24, 24, 24, 24, 24, 60 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Raw Data Storage | 1.2.840.10008.5.1.4.1.1.66 | Display optional; otherwise message | 18 | 18 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Grayscale Softcopy Presentation State Storage | 1.2.840.10008.5.1.4.1.1.11.1 | Display optional; otherwise message | 6 | 6 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 5.14 | |
 | --- | --- |
 | ProcedureStartDate | 19-12-2006 |
@@ -447,6 +565,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.3.6.1.4.1.5962.1.2.10.1166562673.14401 |
+
+**DICOM content of scenario 5.14**
+
+The KOS object of this study references 1 series with 3 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Enhanced CT Image Storage | 1.2.840.10008.5.1.4.1.1.2.1 | Display | 1 | 3 | 2 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
 
 | Scenario 5.15 | |
 | --- | --- |
@@ -479,6 +605,15 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.752.24.7.3059655634.38679 |
 
+**DICOM content of scenario 5.15**
+
+The KOS object of this study references 8 series with 8 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Digital Mammography X-Ray Image Storage – For Presentation | 1.2.840.10008.5.1.4.1.1.1.2 | Display | 4 | 4 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Breast Tomosynthesis Image Storage | 1.2.840.10008.5.1.4.1.1.13.1.3 | Display optional; otherwise message | 4 | 4 | 49, 51, 52, 55 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 5.16 | |
 | --- | --- |
 | ProcedureStartDate | 22-09-2025 |
@@ -509,6 +644,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.752.24.7.3059655634.38682 |
+
+**DICOM content of scenario 5.16**
+
+The KOS object of this study references 11 series with 11 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| X-Ray Radiofluoroscopic Image Storage | 1.2.840.10008.5.1.4.1.1.12.2 | Display | 11 | 11 | 1, 1, 50, 50, 50, 86, 93, 100, 290, 319, 371 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
 
 | Scenario 5.17 | |
 | --- | --- |
@@ -541,6 +684,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.752.24.7.3059655634.38681 |
 
+**DICOM content of scenario 5.17**
+
+The KOS object of this study references 9 series with 387 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| MR Image Storage | 1.2.840.10008.5.1.4.1.1.4 | Display | 9 | 387 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 5.18 | |
 | --- | --- |
 | ProcedureStartDate | 22-09-2025 |
@@ -570,6 +721,15 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.752.24.7.3059655634.38678 |
+
+**DICOM content of scenario 5.18**
+
+The KOS object of this study references 3 series with 4 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Computed Radiography Image Storage | 1.2.840.10008.5.1.4.1.1.1 | Display | 2 | 2 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Secondary Capture Image Storage | 1.2.840.10008.5.1.4.1.1.7 | Display | 1 | 2 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
 
 | Scenario 5.19 | |
 | --- | --- |
@@ -602,6 +762,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.40.0.13.1.36321563540218036552979854024549596684 |
 
+**DICOM content of scenario 5.19**
+
+The KOS object of this study references 1 series with 1 instance in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Encapsulated PDF Storage | 1.2.840.10008.5.1.4.1.1.104.1 | Display (PDF) | 1 | 1 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 5.20 | |
 | --- | --- |
 | ProcedureStartDate | 15-05-2026 |
@@ -632,6 +800,15 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Echocentrum (code 'B2' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 2.25.167179130424371681039462238568520814285 |
+
+**DICOM content of scenario 5.20**
+
+The KOS object of this study references 2 series with 2 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ultrasound Image Storage | 1.2.840.10008.5.1.4.1.1.6.1 | Display | 1 | 1 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Basic Text SR Storage | 1.2.840.10008.5.1.4.1.1.88.11 | Display optional; otherwise message | 1 | 1 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
 
 | Scenario 5.21 | |
 | --- | --- |
@@ -664,6 +841,15 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 2.25.212389737501749939069042831686874818203 |
 
+**DICOM content of scenario 5.21**
+
+The KOS object of this study references 3 series with 3 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| MR Image Storage | 1.2.840.10008.5.1.4.1.1.4 | Display | 1 | 1 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Enhanced SR Storage | 1.2.840.10008.5.1.4.1.1.88.22 | Display optional; otherwise message | 2 | 2 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 5.22 | |
 | --- | --- |
 | ProcedureStartDate | 23-04-2025 |
@@ -694,3 +880,13 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 2.25.85567660352053762094321422786883514562 |
+
+**DICOM content of scenario 5.22**
+
+The KOS object of this study references 2 series with 4 instances in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ultrasound Multi-frame Image Storage | 1.2.840.10008.5.1.4.1.1.3.1 | Display | 1 | 2 | 10 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Ultrasound Image Storage | 1.2.840.10008.5.1.4.1.1.6.1 | Display | 1 | 1 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+| Comprehensive SR Storage | 1.2.840.10008.5.1.4.1.1.88.33 | Display optional; otherwise message | 1 | 1 | n/a | Explicit VR Little Endian (1.2.840.10008.1.2.1) |

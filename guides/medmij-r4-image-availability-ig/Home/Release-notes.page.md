@@ -24,6 +24,7 @@
 | Test material         | Several inconsistencies between the functional test material, the FHIR instances and the DICOM files have been resolved. | [DOSINZAGE2-1260](https://medmij.atlassian.net/browse/DOSINZAGE2-1260) |
 | Test material         | The patient identifiers of various test patients in the DICOM images and KOS objects have been replaced by a single dummy Patient ID per test patient and healthcare provider. | [DOSINZAGE2-1260](https://medmij.atlassian.net/browse/DOSINZAGE2-1260) |
 | Test material         | Test cases for the additional SOP classes Basic Text SR, Enhanced SR and Comprehensive SR have been added to scenario 5 (scenarios 5.20, 5.21 and 5.22), including the corresponding DICOM files and KOS objects (with JSON representations). In scenario 5.3, an Encapsulated PDF instance has been added to the study and to its KOS object (.dcm and JSON). | [DOSINZAGE2-1418](https://medmij.atlassian.net/browse/DOSINZAGE2-1418) |
+| Test material         | Each scenario page now states in one sentence what the scenario tests. For each study, a table has been added that lists the SOP classes in the DICOM material with their UID, the expected PHR behaviour, the number of series and instances, the number of frames per instance and the transfer syntax. Two DICOM studies in the `examples/dicom/scenario-5` folder that were not part of any scenario have been removed. | [DOSINZAGE2-1419](https://medmij.atlassian.net/browse/DOSINZAGE2-1419) |
 
 ## 1.0.0-rc.2
 
