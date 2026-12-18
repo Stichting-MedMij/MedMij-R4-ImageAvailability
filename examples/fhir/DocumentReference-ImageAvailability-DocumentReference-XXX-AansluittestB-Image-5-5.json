@@ -25,9 +25,9 @@
   "type": {
     "coding": [
       {
-        "code": "386831001",
-        "system": "http://snomed.info/sct",
-        "display": "gastroscopie"
+        "code": "18748-4",
+        "system": "http://loinc.org",
+        "display": "Diagnostic imaging study"
       }
     ]
   },
@@ -74,6 +74,15 @@
   ],
   "context": {
     "event": [
+      {
+        "coding": [
+          {
+            "code": "386831001",
+            "system": "http://snomed.info/sct",
+            "display": "gastroscopie"
+          }
+        ]
+      },
       {
         "coding": [
           {
