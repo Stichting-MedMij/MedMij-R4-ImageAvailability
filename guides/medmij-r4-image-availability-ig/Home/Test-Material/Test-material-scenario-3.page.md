@@ -1,5 +1,7 @@
 # Scenario 3
 
+This scenario tests a patient with minimal demographic data (no first names, gender unknown) and one study with an image but no report.
+
 ## Patient data
 
 | Scenario 3 | |
@@ -47,3 +49,11 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | Radiologie (code '0362' from code system 'Vektis AGB medische specialismen') |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.826.0.1.3680043.8.498.90783674708684117220863480423356599801 |
+
+**DICOM content of scenario 3.1**
+
+The KOS object of this study references 1 series with 1 instance in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Secondary Capture Image Storage | 1.2.840.10008.5.1.4.1.1.7 | Display | 1 | 1 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |

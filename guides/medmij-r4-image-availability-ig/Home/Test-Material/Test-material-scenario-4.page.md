@@ -1,5 +1,7 @@
 # Scenario 4
 
+This scenario tests a patient without any images or reports.
+
 ## Patient data
 
 | Scenario 4 | |
@@ -47,3 +49,7 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | |
 | StudyInstanceUID | |
+
+**DICOM content of scenario 4.1**
+
+Scenario 4.1 contains no images, so there is no DICOM material for this study.
