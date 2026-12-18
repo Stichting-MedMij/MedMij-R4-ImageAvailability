@@ -23,6 +23,7 @@
 | Test material         | The base URL of the Retrieve URLs in all KOS objects (both .dcm and JSON) has been aligned with the URLs in the DocumentReference instances (i.e. *https://examplepacs.example.com/wado/studies/...*). | [DOSINZAGE2-1260](https://medmij.atlassian.net/browse/DOSINZAGE2-1260) |
 | Test material         | Several inconsistencies between the functional test material, the FHIR instances and the DICOM files have been resolved. | [DOSINZAGE2-1260](https://medmij.atlassian.net/browse/DOSINZAGE2-1260) |
 | Test material         | The patient identifiers of various test patients in the DICOM images and KOS objects have been replaced by a single dummy Patient ID per test patient and healthcare provider. | [DOSINZAGE2-1260](https://medmij.atlassian.net/browse/DOSINZAGE2-1260) |
+| Test material         | Test cases for the additional SOP classes Basic Text SR, Enhanced SR and Comprehensive SR have been added to scenario 5 (scenarios 5.20, 5.21 and 5.22), including the corresponding DICOM files and KOS objects (with JSON representations). In scenario 5.3, an Encapsulated PDF instance has been added to the study and to its KOS object (.dcm and JSON). | [DOSINZAGE2-1418](https://medmij.atlassian.net/browse/DOSINZAGE2-1418) |
 
 ## 1.0.0-rc.2
 

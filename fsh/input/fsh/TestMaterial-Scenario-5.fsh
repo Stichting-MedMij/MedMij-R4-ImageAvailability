@@ -863,6 +863,134 @@ Usage: #example
       * system = $DICOMUniqueId
       * value = "urn:oid:1.2.40.0.13.1.36321563540218036552979854024549596684" // Onderzoek.StudyInstanceUID
 
+Instance: ImageAvailability-DocumentReference-XXX-AansluittestB-Image-5-20
+InstanceOf: http://medmij.nl/fhir/StructureDefinition/bbs-DocumentReference
+Usage: #example
+* masterIdentifier
+  * system = $DICOMUniqueId
+  * value = "urn:oid:2.25.69488063398918807958724432900532941136" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
+* status = #current // availabilityStatus | geen mapping naar dataset
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
+* category
+  * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
+* subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
+* date = "2026-05-15T09:00:00+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
+* author = Reference(ImageAvailability-Organization-Echopraktijk-Kijk-Eens) "Echopraktijk Kijk Eens, Echocentrum"
+* securityLabel = $Confidentiality#N "Normal" // securityLabel | geen mapping naar dataset
+* content
+  * attachment
+    * contentType = #application/dicom+json
+    * language = #nl // languageCode | geen mapping naar dataset
+    * url = "https://examplepacs.example.com/wado/studies/2.25.167179130424371681039462238568520814285/series/2.25.135209974816537904849330783121214138507/instances/2.25.69488063398918807958724432900532941136" // [dummy url]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]
+    * title = "Termijnecho zwangerschap 2" // title | Onderzoek.Beeldinformatie.BeeldTitel
+    * creation = "2026-05-15T09:00:00+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
+  * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
+* context
+  * event[procedureType] = $SCT#133601000146101 "Echografie ter bepaling geschatte datum partus" // Onderzoek.Verrichting.VerrichtingType | use the SNOMED CT display name of the procedure code sequence in (0008,1032)
+  * event[modality][0] = $DCM#SR "Structured Report Document" // Onderzoek.Beeldinformatie.Modaliteit
+  * event[modality][1] = $DCM#US "Ultrasound" // Onderzoek.Beeldinformatie.Modaliteit
+  * period.start = "2026-05-15" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
+  * facilityType = $OrganizationType#B2 "Echocentrum" // Zorgaanbieder.OrganisatieType
+  * practiceSetting = $SCT#394585009 "Obstetrics and gynecology" // Zorgaanbieder.AfdelingSpecialisme
+  * sourcePatientInfo = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
+  * related[0]
+    * identifier
+      * type = $URI#urn:ihe:iti:xds:2013:accession
+      * system = $OIDEchopraktijkKijkEens
+      * value = "GEUS260515" // Onderzoek.AccessionNumberInformatie.AccessionNumber
+      * assigner = Reference(ImageAvailability-Organization-Echopraktijk-Kijk-Eens) "Echopraktijk Kijk Eens, Echocentrum" // Onderzoek.AccessionNumberInformatie.UitgevendeInstantie
+  * related[1]
+    * identifier
+      * type = $URI#urn:ihe:iti:xds:2016:studyInstanceUID
+      * system = $DICOMUniqueId
+      * value = "urn:oid:2.25.167179130424371681039462238568520814285" // Onderzoek.StudyInstanceUID
+
+Instance: ImageAvailability-DocumentReference-XXX-AansluittestB-Image-5-21
+InstanceOf: http://medmij.nl/fhir/StructureDefinition/bbs-DocumentReference
+Usage: #example
+* masterIdentifier
+  * system = $DICOMUniqueId
+  * value = "urn:oid:2.25.16960346950885449587998291088924199478" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
+* status = #current // availabilityStatus | geen mapping naar dataset
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
+* category
+  * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
+* subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
+* date = "2025-04-28T15:42:41+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
+* author = Reference(ImageAvailability-Organization-AUMC) "Amsterdam UMC, Universitair Medisch Centrum"
+* securityLabel = $Confidentiality#N "Normal" // securityLabel | geen mapping naar dataset
+* content
+  * attachment
+    * contentType = #application/dicom+json
+    * language = #nl // languageCode | geen mapping naar dataset
+    * url = "https://examplepacs.example.com/wado/studies/2.25.212389737501749939069042831686874818203/series/2.25.88715876498078433645508380949351295425/instances/2.25.16960346950885449587998291088924199478" // [dummy url]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]
+    * title = "MRI HERSENEN" // title | Onderzoek.Beeldinformatie.BeeldTitel
+    * creation = "2025-04-28T15:42:41+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
+  * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
+* context
+  * event[procedureType]
+    * coding = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+    * text = "MRI HERSENEN" // Procedure Code Sequence > Code Meaning
+  * event[modality][0] = $DCM#MR "Magnetic Resonance" // Onderzoek.Beeldinformatie.Modaliteit
+  * event[modality][1] = $DCM#SR "Structured Report Document" // Onderzoek.Beeldinformatie.Modaliteit
+  * period.start = "2025-04-28" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
+  * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
+  * practiceSetting = $SCT#394734003 "Radiological specialties" // Overgenomen uit de Nictiz IG, moet mogelijk specifieker
+  * sourcePatientInfo = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
+  * related[0]
+    * identifier
+      * type = $URI#urn:ihe:iti:xds:2013:accession
+      * system = $OIDAUMC
+      * value = "D05250129478127" // Onderzoek.AccessionNumberInformatie.AccessionNumber
+      * assigner = Reference(ImageAvailability-Organization-AUMC) "Amsterdam UMC, Universitair Medisch Centrum" // Onderzoek.AccessionNumberInformatie.UitgevendeInstantie
+  * related[1]
+    * identifier
+      * type = $URI#urn:ihe:iti:xds:2016:studyInstanceUID
+      * system = $DICOMUniqueId
+      * value = "urn:oid:2.25.212389737501749939069042831686874818203" // Onderzoek.StudyInstanceUID
+
+Instance: ImageAvailability-DocumentReference-XXX-AansluittestB-Image-5-22
+InstanceOf: http://medmij.nl/fhir/StructureDefinition/bbs-DocumentReference
+Usage: #example
+* masterIdentifier
+  * system = $DICOMUniqueId
+  * value = "urn:oid:2.25.297805794926402858325905399777488847243" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
+* status = #current // availabilityStatus | geen mapping naar dataset
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
+* category
+  * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
+* subject = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
+* date = "2025-04-23T16:10:36+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
+* author = Reference(ImageAvailability-Organization-AUMC) "Amsterdam UMC, Universitair Medisch Centrum"
+* securityLabel = $Confidentiality#N "Normal" // securityLabel | geen mapping naar dataset
+* content
+  * attachment
+    * contentType = #application/dicom+json
+    * language = #nl // languageCode | geen mapping naar dataset
+    * url = "https://examplepacs.example.com/wado/studies/2.25.85567660352053762094321422786883514562/series/2.25.110957375770285536125961873494651112937/instances/2.25.297805794926402858325905399777488847243" // [dummy url]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]
+    * title = "TTE - TRANSTHORACALE ECHO" // title | Onderzoek.Beeldinformatie.BeeldTitel
+    * creation = "2025-04-23T16:10:36+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
+  * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
+* context
+  * event[procedureType] = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+  * event[modality][0] = $DCM#SR "Structured Report Document" // Onderzoek.Beeldinformatie.Modaliteit
+  * event[modality][1] = $DCM#US "Ultrasound" // Onderzoek.Beeldinformatie.Modaliteit
+  * period.start = "2025-04-23" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
+  * facilityType = $OrganizationType#V5 "Universitair Medisch Centrum" // Zorgaanbieder.OrganisatieType
+  * practiceSetting = $SCT#394579002 "Cardiology" // Zorgaanbieder.AfdelingSpecialisme
+  * sourcePatientInfo = Reference(ImageAvailability-Patient-XXX-Aansluittest-B) "B. XXX-Aansluittest-B"
+  * related[0]
+    * identifier
+      * type = $URI#urn:ihe:iti:xds:2013:accession
+      * system = $OIDAUMC
+      * value = "D04250415422527" // Onderzoek.AccessionNumberInformatie.AccessionNumber
+      * assigner = Reference(ImageAvailability-Organization-AUMC) "Amsterdam UMC, Universitair Medisch Centrum" // Onderzoek.AccessionNumberInformatie.UitgevendeInstantie
+  * related[1]
+    * identifier
+      * type = $URI#urn:ihe:iti:xds:2016:studyInstanceUID
+      * system = $DICOMUniqueId
+      * value = "urn:oid:2.25.85567660352053762094321422786883514562" // Onderzoek.StudyInstanceUID
+
 Instance: ImageAvailability-Patient-XXX-Aansluittest-B
 InstanceOf: http://nictiz.nl/fhir/StructureDefinition/nl-core-Patient
 Usage: #example
@@ -974,3 +1102,19 @@ Usage: #example
   * value = "06020701"
 * type = $OrganizationType#V5 "Universitair Medisch Centrum"
 * name = "Amsterdam UMC"
+
+Instance: ImageAvailability-Organization-Echopraktijk-Kijk-Eens
+InstanceOf: http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthcareProvider-Organization
+Usage: #example
+* identifier
+  * system = $AGB
+  * value = "08990001" // fictieve AGB-code voor testmateriaal
+* type = $OrganizationType#B2 "Echocentrum"
+* name = "Echopraktijk Kijk Eens"
+
+Instance: ImageAvailability-Location-Echopraktijk-Kijk-Eens
+InstanceOf: Location
+Usage: #example
+* status = #active
+* name = "Echopraktijk Kijk Eens"
+* managingOrganization = Reference(ImageAvailability-Organization-Echopraktijk-Kijk-Eens) "Echopraktijk Kijk Eens"

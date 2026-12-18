@@ -16,6 +16,7 @@ Alias: $ModalityCombinedValueSetOID = urn:oid:2.16.528.1.1023.4.2.1
 Alias: $NullFlavor = http://terminology.hl7.org/CodeSystem/v3-NullFlavor
 Alias: $OIDAUMC = urn:oid:2.16.840.1.113883.2.4.3.114
 Alias: $OIDCZE = urn:oid:2.16.840.1.113883.2.4.3.104
+Alias: $OIDEchopraktijkKijkEens = urn:oid:2.25.329394572899927874217491718275169006876
 Alias: $OIDErasmusMC = urn:oid:2.16.840.1.113883.2.4.3.6
 Alias: $OIDOLVG = urn:oid:2.16.528.1.1007.3.3.14332
 Alias: $OIDSpaarneZiekenhuis = urn:oid:2.16.840.1.113883.2.4.3.63
