@@ -20,6 +20,9 @@
 | Test material         | A test case with an encapsulated PDF has been added. | [DOSINZAGE2-1119](https://medmij.atlassian.net/browse/DOSINZAGE2-1119) |
 | Test material         | In all DocumentReference instances, `.type` now contains the LOINC code 18748-4 (imaging study) or 85430-7 (imaging report), and the procedure type has been moved to `.context.event[procedureType]`. | [DOSINZAGE2-1370](https://medmij.atlassian.net/browse/DOSINZAGE2-1370) |
 | Test material         | JSON representations have been added for all KOS (.dcm) objects. | [DOSINZAGE2-1260](https://medmij.atlassian.net/browse/DOSINZAGE2-1260) |
+| Test material         | The base URL of the Retrieve URLs in all KOS objects (both .dcm and JSON) has been aligned with the URLs in the DocumentReference instances (i.e. *https://examplepacs.example.com/wado/studies/...*). | [DOSINZAGE2-1260](https://medmij.atlassian.net/browse/DOSINZAGE2-1260) |
+| Test material         | Several inconsistencies between the functional test material, the FHIR instances and the DICOM files have been resolved. | [DOSINZAGE2-1260](https://medmij.atlassian.net/browse/DOSINZAGE2-1260) |
+| Test material         | The patient identifiers of various test patients in the DICOM images and KOS objects have been replaced by a single dummy Patient ID per test patient and healthcare provider. | [DOSINZAGE2-1260](https://medmij.atlassian.net/browse/DOSINZAGE2-1260) |
 
 ## 1.0.0-rc.2
 
