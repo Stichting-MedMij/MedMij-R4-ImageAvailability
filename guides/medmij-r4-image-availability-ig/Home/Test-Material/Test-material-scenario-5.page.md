@@ -460,7 +460,7 @@
 | Location.HealthcareProvider.DepartmentSpecialty | Radiological specialties (code '394734003' from code system 'SNOMED CT') |
 | Location.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | Performer.HealthProfessional.HealthProfessionalIdentificationNumber | |
-| Performer.HealthProfessional.NameInformation | v.d. Berg |
+| Performer.HealthProfessional.NameInformation | M. Vermeulen |
 | Performer.HealthProfessional.Specialty | |
 | Performer.HealthProfessional.HealthProfessionalRole | |
 | ImageInformation.ImageInformationIdentificationNumber | 2.25.116761086889095445112420115394215297755 |
@@ -491,7 +491,7 @@
 | Location.HealthcareProvider.DepartmentSpecialty | Radiological specialties (code '394734003' from code system 'SNOMED CT') |
 | Location.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | Performer.HealthProfessional.HealthProfessionalIdentificationNumber | |
-| Performer.HealthProfessional.NameInformation | v.d. Berg |
+| Performer.HealthProfessional.NameInformation | De Groot |
 | Performer.HealthProfessional.Specialty | |
 | Performer.HealthProfessional.HealthProfessionalRole | |
 | ImageInformation.ImageInformationIdentificationNumber | 2.25.294345119309672963947070671061734905689 |
@@ -522,7 +522,7 @@
 | Location.HealthcareProvider.DepartmentSpecialty | Radiological specialties (code '394734003' from code system 'SNOMED CT') |
 | Location.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | Performer.HealthProfessional.HealthProfessionalIdentificationNumber | |
-| Performer.HealthProfessional.NameInformation | v.d. Berg |
+| Performer.HealthProfessional.NameInformation | Drs. Peters |
 | Performer.HealthProfessional.Specialty | |
 | Performer.HealthProfessional.HealthProfessionalRole | |
 | ImageInformation.ImageInformationIdentificationNumber | 2.25.337427242843909492698887129236242906414 |
@@ -601,3 +601,96 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.40.0.13.1.36321563540218036552979854024549596684 |
+
+| Scenario 5.20 | |
+| --- | --- |
+| ProcedureStartDate | 15-05-2026 |
+| ProcedureEndDate | |
+| ProcedureType | Echografie ter bepaling geschatte datum partus (code '133601000146101' from code system 'SNOMED CT') |
+| ProcedureAnatomicalLocation.Location | |
+| ProcedureAnatomicalLocation.Laterality | |
+| Location.HealthcareProvider.HealthcareProviderIdentificationNumber | 08990001 (in identifier system 'AGB-Z') |
+| Location.HealthcareProvider.OrganizationName | Echopraktijk Kijk Eens |
+| Location.HealthcareProvider.DepartmentSpecialty | Obstetrics and gynecology (code '394585009' from code system 'SNOMED CT') |
+| Location.HealthcareProvider.OrganizationType | Echocentrum (code 'B2' from code system 'Role Code NL Zorgaanbiedertypen') |
+| Performer.HealthProfessional.HealthProfessionalIdentificationNumber | |
+| Performer.HealthProfessional.NameInformation | |
+| Performer.HealthProfessional.Specialty | |
+| Performer.HealthProfessional.HealthProfessionalRole | |
+| ImageInformation.ImageInformationIdentificationNumber | 2.25.69488063398918807958724432900532941136 |
+| ImageInformation.ImageDateTime | 15-05-2026 09:00:00 |
+| ImageInformation.ImageTitle | Termijnecho zwangerschap 2 |
+| ImageInformation.Images | <span>https://examplepacs.example.com/wado/studies/2.25.167179130424371681039462238568520814285/series/2.25.135209974816537904849330783121214138507/instances/2.25.69488063398918807958724432900532941136</span> |
+| ImageInformation.Modality | Structured Report Document (code 'SR' from code system 'DICOM Controlled Terminology Definitions') <br/> Ultrasound (code 'US' from code system 'DICOM Controlled Terminology Definitions') |
+| ReportInformation.ReportInformationIdentificationNumber | |
+| ReportInformation.ReportDateTime | |
+| ReportInformation.ReportTitle | |
+| ReportInformation.Report | |
+| AccessionNumberInformation.AccessionNumber | GEUS260515 |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider. <br/> HealthcareProviderIdentificationNumber | 08990001 (in identifier system 'AGB-Z') |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationName | Echopraktijk Kijk Eens |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Echocentrum (code 'B2' from code system 'Role Code NL Zorgaanbiedertypen') |
+| StudyInstanceUID | 2.25.167179130424371681039462238568520814285 |
+
+| Scenario 5.21 | |
+| --- | --- |
+| ProcedureStartDate | 28-04-2025 |
+| ProcedureEndDate | |
+| ProcedureType | Other (code 'OTH' from code system 'NullFlavor'): MRI HERSENEN |
+| ProcedureAnatomicalLocation.Location | |
+| ProcedureAnatomicalLocation.Laterality | |
+| Location.HealthcareProvider.HealthcareProviderIdentificationNumber | 06020701 (in identifier system 'AGB-Z') |
+| Location.HealthcareProvider.OrganizationName | Amsterdam UMC |
+| Location.HealthcareProvider.DepartmentSpecialty | Radiological specialties (code '394734003' from code system 'SNOMED CT') |
+| Location.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
+| Performer.HealthProfessional.HealthProfessionalIdentificationNumber | |
+| Performer.HealthProfessional.NameInformation | |
+| Performer.HealthProfessional.Specialty | |
+| Performer.HealthProfessional.HealthProfessionalRole | |
+| ImageInformation.ImageInformationIdentificationNumber | 2.25.16960346950885449587998291088924199478 |
+| ImageInformation.ImageDateTime | 28-04-2025 15:42:41 |
+| ImageInformation.ImageTitle | MRI HERSENEN |
+| ImageInformation.Images | <span>https://examplepacs.example.com/wado/studies/2.25.212389737501749939069042831686874818203/series/2.25.88715876498078433645508380949351295425/instances/2.25.16960346950885449587998291088924199478</span> |
+| ImageInformation.Modality | Magnetic Resonance (code 'MR' from code system 'DICOM Controlled Terminology Definitions') <br/> Structured Report Document (code 'SR' from code system 'DICOM Controlled Terminology Definitions') |
+| ReportInformation.ReportInformationIdentificationNumber | |
+| ReportInformation.ReportDateTime | |
+| ReportInformation.ReportTitle | |
+| ReportInformation.Report | |
+| AccessionNumberInformation.AccessionNumber | D05250129478127 |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider. <br/> HealthcareProviderIdentificationNumber | 06020701 (in identifier system 'AGB-Z') |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationName | Amsterdam UMC |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
+| StudyInstanceUID | 2.25.212389737501749939069042831686874818203 |
+
+| Scenario 5.22 | |
+| --- | --- |
+| ProcedureStartDate | 23-04-2025 |
+| ProcedureEndDate | |
+| ProcedureType | Other (code 'OTH' from code system 'NullFlavor') |
+| ProcedureAnatomicalLocation.Location | |
+| ProcedureAnatomicalLocation.Laterality | |
+| Location.HealthcareProvider.HealthcareProviderIdentificationNumber | 06020701 (in identifier system 'AGB-Z') |
+| Location.HealthcareProvider.OrganizationName | Amsterdam UMC |
+| Location.HealthcareProvider.DepartmentSpecialty | Cardiology (code '394579002' from code system 'SNOMED CT') |
+| Location.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
+| Performer.HealthProfessional.HealthProfessionalIdentificationNumber | |
+| Performer.HealthProfessional.NameInformation | |
+| Performer.HealthProfessional.Specialty | |
+| Performer.HealthProfessional.HealthProfessionalRole | |
+| ImageInformation.ImageInformationIdentificationNumber | 2.25.297805794926402858325905399777488847243 |
+| ImageInformation.ImageDateTime | 23-04-2025 16:10:36 |
+| ImageInformation.ImageTitle | TTE - TRANSTHORACALE ECHO |
+| ImageInformation.Images | <span>https://examplepacs.example.com/wado/studies/2.25.85567660352053762094321422786883514562/series/2.25.110957375770285536125961873494651112937/instances/2.25.297805794926402858325905399777488847243</span> |
+| ImageInformation.Modality | Structured Report Document (code 'SR' from code system 'DICOM Controlled Terminology Definitions') <br/> Ultrasound (code 'US' from code system 'DICOM Controlled Terminology Definitions') |
+| ReportInformation.ReportInformationIdentificationNumber | |
+| ReportInformation.ReportDateTime | |
+| ReportInformation.ReportTitle | |
+| ReportInformation.Report | |
+| AccessionNumberInformation.AccessionNumber | D04250415422527 |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider. <br/> HealthcareProviderIdentificationNumber | 06020701 (in identifier system 'AGB-Z') |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationName | Amsterdam UMC |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
+| AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
+| StudyInstanceUID | 2.25.85567660352053762094321422786883514562 |
