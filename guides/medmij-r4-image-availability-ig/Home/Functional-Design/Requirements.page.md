@@ -64,6 +64,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 9. | De gebruiker kan in- en uitzoomen bij het bekijken van het beeld. |
 | 10. | De gebruiker kan intuïtief door de beelden binnen een beeldenreeks (serie) navigeren (bijvoorbeeld door te scrollen of te swipen) en deze afspelen als een filmpje wanneer een document meerdere beelden bevat (bijvoorbeeld bij een CT of MRI). Intuïtief houdt hier in dat de gebruiker met één handeling naar het volgende of vorige beeld gaat: bij meerdere instances door de instances, bij één multiframe-instance door de frames. |
 | 11. | Bevat een serie naast andere instances een multiframe-instance, dan wordt deze als één beeld getoond, met een aanduiding dat het meerdere beelden bevat. De gebruiker kan de multiframe-instance openen om door de frames te navigeren en deze af te spelen, en keert bij het verlaten terug naar de serie. |
+| 12. | Bevat een serie een PDF-document (SOP-klasse Encapsulated PDF Storage), dan wordt dit niet als beeld getoond, maar herkenbaar als document. De gebruiker kan het PDF-document openen en lezen zoals beschreven in eis 5. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
@@ -138,8 +139,9 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
 | 1. | Bij elk beschikbaar beeld is een duidelijke knop zichtbaar met het label 'Download beeld'. |
-| 2. | De gebruiker kan kiezen om dit op te slaan in: <br/> <ul> <li> [DICOM-formaat](https://dicom.nema.org/medical/dicom/2018d/output/html/part10.html) (standaard voor beelden); <li> JPEG-formaat (voor persoonlijk gebruik of eenvoudige weergave). |
+| 2. | De gebruiker kan kiezen om dit op te slaan in: <br/> <ul> <li> [DICOM-formaat](https://dicom.nema.org/medical/dicom/2018d/output/html/part10.html) (standaard voor beelden); <li> JPEG-formaat (voor persoonlijk gebruik of eenvoudige weergave); <li> PDF-formaat (voor persoonlijk gebruik of eenvoudige weergave) voor de volgende SOP-klasse: Encapsulated PDF Storage. |
 | 3. | Wanneer de gebruiker kiest voor het originele formaat (DICOM), wordt een melding getoond met: <br/> <ul> <li> de aanduiding dat het om een DICOM-bestand gaat en dat er een geschikte viewer nodig is; <li> een waarschuwing dat de bestandsgrootte groot kan zijn. |
+| 4. | Bevat het beeld een PDF-document (SOP-klasse Encapsulated PDF Storage), dan biedt de PGO op basis van de SOP-klasse het PDF-formaat aan in plaats van het JPEG-formaat. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
