@@ -10,14 +10,30 @@ Deze functionele eisen zijn opgesteld voor de DVA's en PGO's in het kader van ge
 Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbeelden, text: weergavevoorbeelden}} opgesteld. De weergavevoorbeelden bestaan uit visuele richtlijnen en UX-voorbeelden die aangeven hoe deze functionaliteit patiëntvriendelijk kan worden gepresenteerd.
 
 ## Eisen voor DVA
-| ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
+<a name="EisRateLimiting"></a> | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
 | 1 | PGO-leverancier | Inzicht in de manier waarop rate limiting door de DVA is geconfigureerd | Een stabielere aansluiting op de DVA heb |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
 | 1. | De DVA stelt documentatie beschikbaar waarin beschreven is hoe rate limiting is toegepast. |
-| 2. | Als de limiet gespecificeerd door de DVA wordt overschreden door de PGO, wordt als response een HTTP 429 (Too Many Requests) gegeven op de request(s) van de PGO. |
+| 2. | Als de limiet gespecificeerd door de DVA wordt overschreden door de PGO, wordt als response een HTTP-statuscode 429 (Too Many Requests) gegeven op de request(s) van de PGO. |
+
+| ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
+| --- | --- | --- | --- |
+| 2 | PGO-leverancier | Eenduidige foutinformatie ontvangen bij het ophalen en tonen van beelden en verslagen | De zorggebruiker een passende melding kan tonen die aansluit bij de oorzaak van het probleem |
+
+| Acceptatiecriteria | Beschrijving |
+| --- | --- |
+| 1. | De DVA retourneert bij iedere fout tijdens een ITI-67- of ITI-68-transactie een HTTP-statuscode waarmee de PGO de fout kan classificeren. |
+| 2. | De DVA retourneert HTTP-statuscode 400 indien een verzoek niet verwerkt kan worden als gevolg van een ongeldige of onvolledige aanvraag. |
+| 3. | De DVA retourneert HTTP-statuscode 401 of 403 indien een verzoek niet verwerkt kan worden als gevolg van een authenticatie- of autorisatieprobleem. |
+| 4. | De DVA retourneert HTTP-statuscode 404 indien een opgevraagd beeld, verslag, studie, serie of instance niet beschikbaar is. |
+| 5. | Indien een studie, serie of instance ontbreekt, bevat de foutrespons voldoende informatie om vast te stellen of het ontbreken betrekking heeft op het volledige opgevraagde object of op een onderdeel daarvan. |
+| 6. | De DVA retourneert HTTP-statuscode 500, 502 of 504 indien een verzoek niet verwerkt kan worden als gevolg van een technische storing in de DVA, een achterliggende voorziening of een timeout. |
+| 7. | Indien een beeld of verslag niet weergegeven kan worden nadat het succesvol is opgehaald, levert de DVA foutinformatie die door de PGO onderscheiden kan worden van een situatie waarin het betreffende object niet beschikbaar is. |
+| 8. | De DVA retourneert foutinformatie op een consistente wijze voor gelijke foutcondities binnen ITI-67- en ITI-68-transacties. |
+| 9. | De DVA retourneert HTTP-statuscode 429 met een Retry-After-header indien een verzoek niet verwerkt kan worden doordat de DVA of een achterliggende voorziening tijdelijk overbelast is. Overschrijdt de PGO de rate limiting, dan retourneert de DVA HTTP-statuscode 429, zoals in {{pagelink: Functionele eisen, text: deze, anchor: EisRateLimiting}} eis voor DVA, bij voorkeur met een Retry-After-header. |
 
 ## Eisen voor PGO
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
@@ -181,12 +197,17 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 16 | Zorggebruiker | Geattendeerd worden wanneer een beeldenreeks niet volledig wordt getoond | Begrijp dat er een beeld ontbreekt en door de onvolledigheid van de beschikbare informatie er een risico is op onjuiste interpretatie |
+| 16 | Zorggebruiker | Geattendeerd worden wanneer beelden of verslagen niet beschikbaar, niet volledig beschikbaar of niet kunnen worden weergegeven | Begrijp dat informatie ontbreekt, onvolledig is of niet beschikbaar is en ik hier rekening mee kan houden bij het raadplegen van mijn gegevens |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
-| 1. | Er wordt een visueel duidelijke foutmelding getoond bij het niet volledig tonen van een beeldenreeks (serie) in zowel de webviewer als DICOM-download. |
-| 2. | In de foutmelding wordt opgenomen met wie de gebruiker contact kan opnemen. |
+| 1. | Indien tijdens een ITI-67- of ITI-68-transactie een ongeldige aanvraag optreedt die resulteert in HTTP-statuscode 400, informeert de PGO de gebruiker in het overzicht van beelden en verslagen respectievelijk bij de weergave van een beeld of verslag dat door een technisch probleem geen gegevens kunnen worden weergegeven. |
+| 2. | Indien tijdens een ITI-67- of ITI-68-transactie een authenticatie- of autorisatieprobleem optreedt dat resulteert in HTTP-statuscode 401 of 403, informeert de PGO de gebruiker in het overzicht van beelden en verslagen respectievelijk bij de weergave van een beeld of verslag dat opnieuw inloggen nodig kan zijn om de gegevens te kunnen raadplegen. |
+| 3. | Indien tijdens een ITI-68-transactie HTTP-statuscode 404 wordt ontvangen en het opgevraagde beeld of verslag niet beschikbaar is, informeert de PGO de gebruiker bij de weergave van het beeld of verslag dat de gegevens niet beschikbaar zijn bij de zorgaanbieder. |
+| 4. | Indien tijdens een ITI-68-transactie HTTP-statuscode 404 wordt ontvangen waardoor een beeldenreeks (serie) niet volledig kan worden weergegeven, informeert de PGO de gebruiker bij de weergave van het beeld dat een deel van de beelden niet beschikbaar is. |
+| 5. | Indien tijdens een ITI-67- of ITI-68-transactie een technische storing optreedt die resulteert in HTTP-statuscode 500, 502 of 504, of indien een beeld of verslag niet kan worden weergegeven als gevolg van een renderfout of een SOP-Class die niet wordt ondersteund, informeert de PGO de gebruiker in het overzicht van beelden en verslagen respectievelijk bij de weergave van het beeld of verslag dat door een probleem geen gegevens kunnen worden weergegeven en dat het later opnieuw geprobeerd kan worden. |
+| 6. | Indien tijdens een ITI-67- of ITI-68-transactie HTTP-statuscode 429 wordt ontvangen, herhaalt de PGO het verzoek niet eerder dan het tijdstip in de Retry-After-header, als die is meegegeven. Duurt het ophalen daardoor langer dan 60 seconden, dan informeert de PGO de gebruiker in het overzicht van beelden en verslagen respectievelijk bij de weergave van een beeld of verslag dat het op dit moment druk is en dat het later opnieuw geprobeerd kan worden. |
+| 7. | In de weergavemelding wordt opgenomen met wie de gebruiker contact kan opnemen. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
