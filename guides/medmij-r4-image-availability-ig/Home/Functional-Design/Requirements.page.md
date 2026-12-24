@@ -17,11 +17,10 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
 | 1. | De DVA stelt documentatie beschikbaar waarin beschreven is hoe rate limiting is toegepast. |
-| 2. | Als de limiet gespecificeerd door de DVA wordt overschreden door de PGO, wordt als response een HTTP-statuscode 429 (Too Many Requests) gegeven op de request(s) van de PGO. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 2 | PGO-leverancier | Eenduidige foutinformatie ontvangen bij het ophalen en tonen van beelden en verslagen | De zorggebruiker een passende melding kan tonen die aansluit bij de oorzaak van het probleem |
+| 2 | PGO-leverancier | Eenduidige foutinformatie ontvangen bij het ophalen en tonen van beelden en verslagen | De PGO-gebruiker een passende melding kan tonen die aansluit bij de oorzaak van het probleem |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -29,16 +28,16 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 2. | De DVA retourneert HTTP-statuscode 400 indien een verzoek niet verwerkt kan worden als gevolg van een ongeldige of onvolledige aanvraag. |
 | 3. | De DVA retourneert HTTP-statuscode 401 of 403 indien een verzoek niet verwerkt kan worden als gevolg van een authenticatie- of autorisatieprobleem. |
 | 4. | De DVA retourneert HTTP-statuscode 404 indien een opgevraagd beeld, verslag, studie, serie of instance niet beschikbaar is. |
-| 5. | Indien een studie, serie of instance ontbreekt, bevat de foutrespons voldoende informatie om vast te stellen of het ontbreken betrekking heeft op het volledige opgevraagde object of op een onderdeel daarvan. |
-| 6. | De DVA retourneert HTTP-statuscode 500, 502 of 504 indien een verzoek niet verwerkt kan worden als gevolg van een technische storing in de DVA, een achterliggende voorziening of een timeout. |
+| 5. | Indien een studie, serie of (multiframe-)instance ontbreekt, bevat de foutrespons voldoende informatie om vast te stellen of het ontbreken betrekking heeft op het volledige opgevraagde object of op een onderdeel daarvan. |
+| 6. | De DVA retourneert HTTP-statuscode 500, 502 of 504 indien een verzoek niet verwerkt kan worden als gevolg van respectievelijk een technische storing in de DVA, een achterliggende voorziening of een timeout. |
 | 7. | Indien een beeld of verslag niet weergegeven kan worden nadat het succesvol is opgehaald, levert de DVA foutinformatie die door de PGO onderscheiden kan worden van een situatie waarin het betreffende object niet beschikbaar is. |
 | 8. | De DVA retourneert foutinformatie op een consistente wijze voor gelijke foutcondities binnen ITI-67- en ITI-68-transacties. |
-| 9. | De DVA retourneert HTTP-statuscode 429 met een Retry-After-header indien een verzoek niet verwerkt kan worden doordat de DVA of een achterliggende voorziening tijdelijk overbelast is. Overschrijdt de PGO de rate limiting, dan retourneert de DVA HTTP-statuscode 429, zoals in {{pagelink: Functionele eisen, text: deze, anchor: EisRateLimiting}} eis voor DVA, bij voorkeur met een Retry-After-header. |
+| 9. | De DVA retourneert HTTP-statuscode 429 met een Retry-After-header indien een verzoek niet verwerkt kan worden doordat de DVA of een achterliggende voorziening tijdelijk overbelast is. Overschrijdt de PGO de rate limiting, dan retourneert de DVA HTTP-statuscode 429, bij voorkeur met een Retry-After-header. |
 
 ## Eisen voor PGO
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 1 | Zorggebruiker | Zo vroeg mogelijk in het proces geattendeerd worden dat mijn beelden het beste bekeken kunnen worden op een computerscherm | Begrijp dat mijn beelden op een groot scherm duidelijker getoond en beter beoordeeld kunnen worden dan op een mobiel of tablet, en dat ik mijn beelden niet onnodig op een ongeschikt apparaat ophaal |
+| 1 | PGO-gebruiker | Zo vroeg mogelijk in het proces geattendeerd worden dat mijn beelden het beste bekeken kunnen worden op een computerscherm | Begrijp dat mijn beelden op een groot scherm duidelijker getoond en beter beoordeeld kunnen worden dan op een mobiel of tablet, en dat ik mijn beelden niet onnodig op een ongeschikt apparaat ophaal |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -47,7 +46,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 2 | Zorggebruiker | Inzage hebben in mijn beschikbare beelden en verslagen | Altijd een actueel overzicht van de beelden en verslagen van mijn zorgaanbieder(s) heb |
+| 2 | PGO-gebruiker | Inzage hebben in mijn beschikbare beelden en verslagen | Altijd een actueel overzicht van de beelden en verslagen van mijn zorgaanbieder(s) heb |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -57,7 +56,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 3 | Zorggebruiker | Geïnformeerd worden dat er een vertraging kan zitten op de vrijgave van de beelden en verslagen van mijn onderzoek | Duidelijkheid heb over de variërende tijdsduur in beschikbaarheid van mijn beelden en verslagen |
+| 3 | PGO-gebruiker | Geïnformeerd worden dat er een vertraging kan zitten op de vrijgave van de beelden en verslagen van mijn onderzoek | Duidelijkheid heb over de variërende tijdsduur in beschikbaarheid van mijn beelden en verslagen |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -65,7 +64,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 4 | Zorggebruiker | Beelden in de webviewer bekijken | Geen DICOM-viewer op mijn apparaat hoef te downloaden |
+| 4 | PGO-gebruiker | Beelden in de webviewer bekijken | Geen DICOM-viewer op mijn apparaat hoef te downloaden |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -84,7 +83,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 5 | Zorggebruiker | Verslagen kunnen bekijken via de browser | Geen PDF-software op mijn apparaat hoef te downloaden |
+| 5 | PGO-gebruiker | Verslagen kunnen bekijken via de browser | Geen PDF-software op mijn apparaat hoef te downloaden |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -94,7 +93,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 6 | Zorggebruiker | In het overzicht van mijn beelden en verslagen direct zien welke documenten bij hetzelfde onderzoek horen | Direct zie wat er per onderzoek beschikbaar is en mijn uitslag (beeld en verslag samen) kan interpreteren om goed voorbereid te zijn op een vervolgconsult |
+| 6 | PGO-gebruiker | In het overzicht van mijn beelden en verslagen direct zien welke documenten bij hetzelfde onderzoek horen | Direct zie wat er per onderzoek beschikbaar is en mijn uitslag (beeld en verslag samen) kan interpreteren om goed voorbereid te zijn op een vervolgconsult |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -105,7 +104,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 7 | Zorggebruiker | Beelden en verslagen in het overzicht op chronologische volgorde van onderzoeksdatum zien | Ik niet hoef te sorteren om het juiste beeld te vinden |
+| 7 | PGO-gebruiker | Beelden en verslagen in het overzicht op chronologische volgorde van onderzoeksdatum zien | Ik niet hoef te sorteren om het juiste beeld te vinden |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -118,7 +117,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 8 | Zorggebruiker | Beelden en verslagen van meerdere zorgaanbieders in één overzicht kunnen bekijken | Ik in één oogopslag kan zien bij welke zorgaanbieders ik ben geweest en welke beelden en verslagen daar zijn opgevraagd |
+| 8 | PGO-gebruiker | Beelden en verslagen van meerdere zorgaanbieders in één overzicht kunnen bekijken | Ik in één oogopslag kan zien bij welke zorgaanbieders ik ben geweest en welke beelden en verslagen daar zijn opgevraagd |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -127,7 +126,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 9 | Zorggebruiker | Beelden en verslagen in het overzicht kunnen filteren op basis van onderzoeksdatum | Snel de juiste onderzoeken kan zien |
+| 9 | PGO-gebruiker | Beelden en verslagen in het overzicht kunnen filteren op basis van onderzoeksdatum | Snel de juiste onderzoeken kan zien |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -139,7 +138,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 10 | Zorggebruiker | Beelden en verslagen in het overzicht kunnen doorzoeken | Snel de juiste onderzoeken kan zien |
+| 10 | PGO-gebruiker | Beelden en verslagen in het overzicht kunnen doorzoeken | Snel de juiste onderzoeken kan zien |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -150,7 +149,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 11 | Zorggebruiker | Beelden kunnen downloaden in het originele bestandsformaat via een knop in mijn PGO | Zelf beschikking heb over mijn beelden en deze kan delen met andere zorgverleners of bewaren voor mijn eigen administratie |
+| 11 | PGO-gebruiker | Beelden kunnen downloaden in het originele bestandsformaat via een knop in mijn PGO | Zelf beschikking heb over mijn beelden en deze kan delen met andere zorgverleners of bewaren voor mijn eigen administratie |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -161,7 +160,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 12 | Zorggebruiker | Verslagen van beelden kunnen downloaden via een knop in mijn PGO | Zelf beschikking heb over mijn verslagen |
+| 12 | PGO-gebruiker | Verslagen van beelden kunnen downloaden via een knop in mijn PGO | Zelf beschikking heb over mijn verslagen |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -171,7 +170,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 13 | Zorggebruiker | Beelden en verslagen in het overzicht kunnen filteren op basis van zorgaanbieder | Ik snel gegevens van een specifieke zorgverlener kan bekijken |
+| 13 | PGO-gebruiker | Beelden en verslagen in het overzicht kunnen filteren op basis van zorgaanbieder | Ik snel gegevens van een specifieke zorgverlener kan bekijken |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -181,7 +180,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 14 | Zorggebruiker | Bij het beeld en verslag de betrokken zorgverlener(s) zien indien beschikbaar gesteld door de zorgaanbieder | Weet welke zorgverlener verantwoordelijk is voor de informatie |
+| 14 | PGO-gebruiker | Bij het beeld en verslag de betrokken zorgverlener(s) zien indien beschikbaar gesteld door de zorgaanbieder | Weet welke zorgverlener verantwoordelijk is voor de informatie |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -189,7 +188,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 15 | Zorggebruiker | Geattendeerd worden op het risico van mogelijke onjuiste interpretatie van de beelden en verslagen | Een zo juist mogelijke interpretatie van de beelden en verslagen heb |
+| 15 | PGO-gebruiker | Geattendeerd worden op het risico van mogelijke onjuiste interpretatie van de beelden en verslagen | Een zo juist mogelijke interpretatie van de beelden en verslagen heb |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -197,7 +196,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 16 | Zorggebruiker | Geattendeerd worden wanneer beelden of verslagen niet beschikbaar, niet volledig beschikbaar of niet kunnen worden weergegeven | Begrijp dat informatie ontbreekt, onvolledig is of niet beschikbaar is en ik hier rekening mee kan houden bij het raadplegen van mijn gegevens |
+| 16 | PGO-gebruiker | Geattendeerd worden wanneer beelden of verslagen niet (volledig) beschikbaar zijn of niet kunnen worden opgehaald of weergegeven | Begrijp dat informatie ontbreekt, onvolledig is of niet beschikbaar is en ik hier rekening mee kan houden bij het raadplegen van mijn gegevens |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -205,13 +204,13 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 | 2. | Indien tijdens een ITI-67- of ITI-68-transactie een authenticatie- of autorisatieprobleem optreedt dat resulteert in HTTP-statuscode 401 of 403, informeert de PGO de gebruiker in het overzicht van beelden en verslagen respectievelijk bij de weergave van een beeld of verslag dat opnieuw inloggen nodig kan zijn om de gegevens te kunnen raadplegen. |
 | 3. | Indien tijdens een ITI-68-transactie HTTP-statuscode 404 wordt ontvangen en het opgevraagde beeld of verslag niet beschikbaar is, informeert de PGO de gebruiker bij de weergave van het beeld of verslag dat de gegevens niet beschikbaar zijn bij de zorgaanbieder. |
 | 4. | Indien tijdens een ITI-68-transactie HTTP-statuscode 404 wordt ontvangen waardoor een beeldenreeks (serie) niet volledig kan worden weergegeven, informeert de PGO de gebruiker bij de weergave van het beeld dat een deel van de beelden niet beschikbaar is. |
-| 5. | Indien tijdens een ITI-67- of ITI-68-transactie een technische storing optreedt die resulteert in HTTP-statuscode 500, 502 of 504, of indien een beeld of verslag niet kan worden weergegeven als gevolg van een renderfout of een SOP-Class die niet wordt ondersteund, informeert de PGO de gebruiker in het overzicht van beelden en verslagen respectievelijk bij de weergave van het beeld of verslag dat door een probleem geen gegevens kunnen worden weergegeven en dat het later opnieuw geprobeerd kan worden. |
+| 5. | Indien tijdens een ITI-67- of ITI-68-transactie een technische storing optreedt die resulteert in HTTP-statuscode 500, 502 of 504, of indien een beeld of verslag niet kan worden weergegeven als gevolg van een renderfout of een SOP-klasse die niet wordt ondersteund, informeert de PGO de gebruiker in het overzicht van beelden en verslagen respectievelijk bij de weergave van het beeld of verslag dat door een probleem geen gegevens kunnen worden weergegeven en dat het later opnieuw geprobeerd kan worden. |
 | 6. | Indien tijdens een ITI-67- of ITI-68-transactie HTTP-statuscode 429 wordt ontvangen, herhaalt de PGO het verzoek niet eerder dan het tijdstip in de Retry-After-header, als die is meegegeven. Duurt het ophalen daardoor langer dan 60 seconden, dan informeert de PGO de gebruiker in het overzicht van beelden en verslagen respectievelijk bij de weergave van een beeld of verslag dat het op dit moment druk is en dat het later opnieuw geprobeerd kan worden. |
-| 7. | In de weergavemelding wordt opgenomen met wie de gebruiker contact kan opnemen. |
+| 7. | In deze weergavemeldingen wordt opgenomen met wie de gebruiker contact kan opnemen bij vragen of als het probleem aanhoudt. |
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 17 | Zorggebruiker | Dat beelden die onderdeel uitmaken van dezelfde serie in de juiste volgorde worden getoond | Een dergelijke reeks van beelden correct kan interpreteren |
+| 17 | PGO-gebruiker | Dat beelden die onderdeel uitmaken van dezelfde serie in de juiste volgorde worden getoond | Een dergelijke reeks van beelden correct kan interpreteren |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
@@ -219,7 +218,7 @@ Naast de functionele eisen zijn ter ondersteuning ook {{pagelink: Weergavevoorbe
 
 | ID | Als (rol) | Wil ik (functie) | Zodat ik (doel) |
 | --- | --- | --- | --- |
-| 18 | Zorggebruiker | Dat frames die onderdeel uitmaken van hetzelfde beeld op de juiste volgorde worden getoond | Een dergelijk beeld correct kan interpreteren |
+| 18 | PGO-gebruiker | Dat frames die onderdeel uitmaken van hetzelfde beeld op de juiste volgorde worden getoond | Een dergelijk beeld correct kan interpreteren |
 
 | Acceptatiecriteria | Beschrijving |
 | --- | --- |
