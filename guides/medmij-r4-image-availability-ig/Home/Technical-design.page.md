@@ -189,7 +189,7 @@ Note the following:
   Note: The PHR can obtain Instance Number from the instance metadata, using the metadata request described under Retrieve multi-frame image {{pagelink: TD, text: (*Method 2*), anchor: RetrieveMultipleFrameImageMethod2}}. This is not required, as it involves either an additional request per instance or large responses at series or study level, and Instance Number is not always populated.
 
 - By default, the request returns binary DICOM instances, while adding `/rendered` to the request results in rendered instances, e.g. in JPEG format (also see Table 10).
-- The part `/frames/[FrameIndex]` only needs to be added to the request when the SOP instance may contain multi-frame images, which is indicated in Table 9 below. Since the approaches of retrieving a single-frame or multi-frame image differ slightly, these are described separately below.
+- The part `/frames/[FrameIndex]` only needs to be added to the request when the PHR displays a SOP instance that may contain multi-frame images, which is indicated in Table 9 below. Since the approaches of retrieving a single-frame or multi-frame image differ slightly, these are described separately below.
 
 **<a name="RetrieveSingleFrameImage"></a> Retrieve single-frame image** <br/>
 Instead of constructing the above URL from scratch by searching all these identifier values from various locations within the KOS document, DICOM tag `(0008,1115)` (Referenced Series Sequence) provides a structured way to access this information. This sequence contains one or more referenced image series. Each item in the sequence corresponds to a specific series and contains:
@@ -207,22 +207,22 @@ GET [RetrieveURL]/instances/[SOPInstanceUID]
 This approach allows the PHR to iterate over all items in the KOS document in the Referenced Series Sequence `(0008,1115)`.
 
 **Retrieve multi-frame image** <br/>
-Some DICOM instances contain multiple frames within a single SOP Instance. If the retrieval approach described above would be used for a multi-frame image, only the first frame would be returned by the XIS. To retrieve all frames, one of the iterative procedures described below SHALL be followed for such images instead. Table 9 indicates which SOP classes (of the ones that need to be supported) may contain multi-frame images, and thus for which these procedures apply.
+Some DICOM instances contain multiple frames within a single SOP Instance. Retrieving such an instance without `/rendered` (see Table 10) returns the complete instance including all frames; this is the request to use when the PHR offers the instance for download as a DICOM file. However, a rendered request at instance level (`/rendered` with Accept header *image/jpeg*) can only return a single image, typically the first frame. To display all frames, one of the iterative procedures described below SHALL be followed for such images instead. Table 9 indicates which SOP classes (of the ones that need to be supported) may contain multi-frame images, and thus for which these procedures apply.
 
 *Method 1* <br/>
 To retrieve all frames of a multi-frame image, the PHR iteratively executes HTTP GET requests against the WADO-RS endpoint of the XIS using URLs of the form:
 
 ```
-GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]/frames/[FrameIndex]
+GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]/frames/[FrameIndex]/rendered
 ```
 
 or, equivalently:
 
 ```
-GET [RetrieveURL]/instances/[SOPInstanceUID]/frames/[FrameIndex]
+GET [RetrieveURL]/instances/[SOPInstanceUID]/frames/[FrameIndex]/rendered
 ```
 
-where `[FrameIndex]` attains the values 1, 2, 3, ..., consecutively. Since the total number of frames cannot be derived from the KOS document (as a KOS document does not include DICOM tag `(0028,0008)`, i.e. the Number of Frames), the PHR SHALL attempt consecutive requests with increasing frame index until an HTTP error code is returned, indicating that no additional frames exist. Examples of such error codes are HTTP 404 (Not Found) and 416 (Range Not Satisfiable). If the error is returned on the request with `[FrameIndex]` equal to *n*, the PHR SHALL assume that the frame with index *n-1* is the final valid frame for that instance.
+where `[FrameIndex]` attains the values 1, 2, 3, ..., consecutively, with Accept header *image/jpeg*. Since the total number of frames cannot be derived from the KOS document (as a KOS document does not include DICOM tag `(0028,0008)`, i.e. the Number of Frames), the PHR SHALL attempt consecutive requests with increasing frame index until an HTTP error code is returned, indicating that no additional frames exist. Examples of such error codes are HTTP 404 (Not Found) and 416 (Range Not Satisfiable). If the error is returned on the request with `[FrameIndex]` equal to *n*, the PHR SHALL assume that the frame with index *n-1* is the final valid frame for that instance.
 
 If the very first request (i.e. the request containing `/frames/1`) fails, the PHR SHALL treat the instance as a single-frame image and follow the image retrieval approach described in the {{pagelink: TD, text: previous subsection, anchor: RetrieveSingleFrameImage}}.
 
@@ -242,10 +242,10 @@ GET [RetrieveURL]/instances/[SOPInstanceUID]/metadata
 If Number of Frames is greater than 1, the PHR then iteratively executes HTTP GET requests against the WADO-RS endpoint of the XIS to retrieve all frames of the multi-frame image:
 
 ```
-GET [RetrieveURL]/instances/[SOPInstanceUID]/frames/[FrameIndex]
+GET [RetrieveURL]/instances/[SOPInstanceUID]/frames/[FrameIndex]/rendered
 ```
 
-where `[FrameIndex]` attains the values 1, 2, 3, ..., Number of Frames, consecutively.
+where `[FrameIndex]` attains the values 1, 2, 3, ..., Number of Frames, consecutively, with Accept header *image/jpeg*.
 
 If Number of Frames is equal to 1 or if Number of Frames is missing, the PHR SHALL treat the instance as a single-frame image and follow the image retrieval approach described in the {{pagelink: TD, text: previous subsection, anchor: RetrieveSingleFrameImage}}.
 
@@ -279,11 +279,11 @@ The table below indicates the minimal set of SOP classes that SHALL be supported
 
 **<a name="SupportedSOPClasses"></a> Table 9: Supported SOP classes**
 
-The PHR SHALL provide an HTTP Accept header to indicate the preferred MIME type, such that the XIS can provide the (image) instance in the preferred format. The table below indicates which MIME types as value of the Accept header SHALL be supported by the XIS, as well as the corresponding WADO-RS request (both forms) that needs to be executed by the PHR.
+The PHR SHALL provide an HTTP Accept header to indicate the preferred MIME type, such that the XIS can provide the (image) instance in the preferred format. The table below indicates which MIME types as value of the Accept header SHALL be supported by the XIS, as well as the corresponding WADO-RS request (both forms) that needs to be executed by the PHR. MIME types marked as optional MAY be supported by the XIS; a PHR that uses them SHALL fall back to the required MIME type when the XIS does not support them (e.g. when it responds with HTTP 406 Not Acceptable).
 
 | WADO-RS request | Accept header |
 | --- | --- |
-| `GET [RetrieveURL]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}` | *application/dicom* |
+| `GET [RetrieveURL]/instances/[SOPInstanceUID]` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]` | *multipart/related; type="application/dicom"* (required) <br/> *application/dicom* (optional) |
 | `GET [RetrieveURL]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}/rendered` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}/rendered` | *image/jpeg* |
 
 **Table 10: Supported WADO-RS requests**
