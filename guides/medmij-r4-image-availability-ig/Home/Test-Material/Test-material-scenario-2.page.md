@@ -1,5 +1,7 @@
 # Scenario 2
 
+This scenario tests a patient with several studies, including a study with only an image (2.1) and a study with only a report (2.2).
+
 ## Patient data
 
 | Scenario 2 | |
@@ -48,6 +50,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 1.2.826.0.1.3680043.8.498.77615907425522706317163091876421984542 |
 
+**DICOM content of scenario 2.1**
+
+The KOS object of this study references 1 series with 1 instance in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Secondary Capture Image Storage | 1.2.840.10008.5.1.4.1.1.7 | Display | 1 | 1 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 2.2 | |
 | --- | --- |
 | ProcedureStartDate | 06-02-1993 |
@@ -81,6 +91,10 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | |
 | StudyInstanceUID | 2.16.528.1.1007.3.1.20250212.789012 |
+
+**DICOM content of scenario 2.2**
+
+Scenario 2.2 contains no images, so there is no DICOM material for this study.
 
 | Scenario 2.3 | |
 | --- | --- |
@@ -116,6 +130,14 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 2.16.528.1.1007.3.1.20250212.456789 |
 
+**DICOM content of scenario 2.3**
+
+The KOS object of this study references 1 series with 1 instance in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Secondary Capture Image Storage | 1.2.840.10008.5.1.4.1.1.7 | Display | 1 | 1 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
+
 | Scenario 2.4 | |
 | --- | --- |
 | ProcedureStartDate | 10-08-2020 |
@@ -149,3 +171,11 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | Mondzorg en kaakchirurgie, implantoloog (code '1101' from code system 'Vektis AGB medische specialismen') |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Universitair Medisch Centrum (code 'V5' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 2.16.528.1.1007.3.1.20250212.456342 |
+
+**DICOM content of scenario 2.4**
+
+The KOS object of this study references 1 series with 1 instance in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Secondary Capture Image Storage | 1.2.840.10008.5.1.4.1.1.7 | Display | 1 | 1 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |

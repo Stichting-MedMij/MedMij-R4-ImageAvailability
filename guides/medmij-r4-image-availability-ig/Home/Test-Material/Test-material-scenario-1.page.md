@@ -1,5 +1,7 @@
 # Scenario 1
 
+This scenario tests the basic case: a patient with one study that contains one image and a linked report.
+
 ## Patient data
 
 | Scenario 1 | |
@@ -47,3 +49,11 @@
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.DepartmentSpecialty | Radiologie (code '0362' from code system 'Vektis AGB medische specialismen') |
 | AccessionNumberInformation.AssigningAuthority.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | StudyInstanceUID | 2.16.528.1.1007.3.1.20250212.123456 |
+
+**DICOM content of scenario 1.1**
+
+The KOS object of this study references 1 series with 1 instance in total.
+
+| SOP class | SOP Class UID | Expected PHR behaviour | Series | Instances | Frames per instance | Transfer syntax |
+| --- | --- | --- | --- | --- | --- | --- |
+| Secondary Capture Image Storage | 1.2.840.10008.5.1.4.1.1.7 | Display | 1 | 1 | 1 | Explicit VR Little Endian (1.2.840.10008.1.2.1) |
