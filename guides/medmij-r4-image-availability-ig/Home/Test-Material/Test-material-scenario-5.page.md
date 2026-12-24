@@ -460,7 +460,7 @@
 | Location.HealthcareProvider.DepartmentSpecialty | Radiological specialties (code '394734003' from code system 'SNOMED CT') |
 | Location.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | Performer.HealthProfessional.HealthProfessionalIdentificationNumber | |
-| Performer.HealthProfessional.NameInformation | v.d. Berg |
+| Performer.HealthProfessional.NameInformation | M. Vermeulen |
 | Performer.HealthProfessional.Specialty | |
 | Performer.HealthProfessional.HealthProfessionalRole | |
 | ImageInformation.ImageInformationIdentificationNumber | 2.25.116761086889095445112420115394215297755 |
@@ -491,7 +491,7 @@
 | Location.HealthcareProvider.DepartmentSpecialty | Radiological specialties (code '394734003' from code system 'SNOMED CT') |
 | Location.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | Performer.HealthProfessional.HealthProfessionalIdentificationNumber | |
-| Performer.HealthProfessional.NameInformation | v.d. Berg |
+| Performer.HealthProfessional.NameInformation | De Groot |
 | Performer.HealthProfessional.Specialty | |
 | Performer.HealthProfessional.HealthProfessionalRole | |
 | ImageInformation.ImageInformationIdentificationNumber | 2.25.294345119309672963947070671061734905689 |
@@ -522,7 +522,7 @@
 | Location.HealthcareProvider.DepartmentSpecialty | Radiological specialties (code '394734003' from code system 'SNOMED CT') |
 | Location.HealthcareProvider.OrganizationType | Algemeen ziekenhuis (code 'V6' from code system 'Role Code NL Zorgaanbiedertypen') |
 | Performer.HealthProfessional.HealthProfessionalIdentificationNumber | |
-| Performer.HealthProfessional.NameInformation | v.d. Berg |
+| Performer.HealthProfessional.NameInformation | Drs. Peters |
 | Performer.HealthProfessional.Specialty | |
 | Performer.HealthProfessional.HealthProfessionalRole | |
 | ImageInformation.ImageInformationIdentificationNumber | 2.25.337427242843909492698887129236242906414 |
