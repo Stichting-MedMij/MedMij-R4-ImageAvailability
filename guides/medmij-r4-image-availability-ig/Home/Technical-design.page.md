@@ -138,7 +138,7 @@ See [ITI-68 Response Message](https://profiles.ihe.net/ITI/MHD/ITI-68.html#23684
 #### <a name="RetrieveImages"></a> Retrieve Images (MHD ITI-68 and WADO-RS RAD-107)
 > Based on [Use case 5: Retrieve Images (Raadplegen Beeld)](https://informatiestandaarden.nictiz.nl/wiki/Bbs:V1_Alpha2_IG#Use_case_5:_Retrieve_Images_.28Raadplegen_Beeld.29_3) in the Nictiz BBS FHIR IG, see [ITI-68](https://profiles.ihe.net/ITI/MHD/ITI-68.html) and [WADO-RS Retrieve (RAD-107)](https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol2.pdf), section 4.107 for further details.
 
-The retrieval of images consists of two consecutive steps, namely the ITI-68 transaction, which retrieves the imaging study manifest content referenced by a DocumentReference in `DocumentReference.content.attachment.url` (i.e. the [DICOM KOS document](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_c.17.6.2.html)), and the RAD-107 transaction, which retrieves the individual (image) instances (i.e. the SOP instances) based on the contents of the KOS document. Seen from the perspective of the patient using a PHR, these two transactions are performed in one action.
+The retrieval of images consists of two consecutive steps, namely the ITI-68 transaction, which retrieves the imaging study manifest content referenced by a DocumentReference in `DocumentReference.content.attachment.url` (i.e. the [DICOM KOS document](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_c.17.6.2.html)), and the RAD-107 transaction, which retrieves the individual DICOM instances (i.e. the SOP instances, including images and documents such as PDF reports) based on the contents of the KOS document. Seen from the perspective of the patient using a PHR, these two transactions are performed in one action.
 
 | Transaction group | Transaction | Actor | System role |
 | --- | --- | --- | --- | --- |
@@ -174,7 +174,7 @@ If the XIS is unable to format the imaging study manifest in a content type list
 See [ITI-68 Response Message](https://profiles.ihe.net/ITI/MHD/ITI-68.html#236842-retrieve-document-response-message) for further details.
 
 ##### <a name="RetrieveImagesRequestMessageWADORS"></a> PHR: request message (WADO-RS RAD-107)
-The WADO-RS Retrieve request (RAD-107) is used to retrieve individual (image) instances. For each (image) instance the PHR wants to retrieve, it executes an HTTP GET against the WADO-RS endpoint of the XIS using the following URL:
+The WADO-RS Retrieve request (RAD-107) is used to retrieve individual DICOM instances, including images and documents such as PDF reports. For each instance the PHR wants to retrieve, it executes an HTTP GET against the WADO-RS endpoint of the XIS using the following URL:
 
 ```
 GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}{/rendered}
@@ -188,8 +188,8 @@ Note the following:
  
   Note: The PHR can obtain Instance Number from the instance metadata, using the metadata request described under Retrieve multi-frame image {{pagelink: TD, text: (*Method 2*), anchor: RetrieveMultipleFrameImageMethod2}}. This is not required, as it involves either an additional request per instance or large responses at series or study level, and Instance Number is not always populated.
 
-- By default, the request returns binary DICOM instances, while adding `/rendered` to the request results in rendered instances, e.g. in JPEG format (also see Table 10).
-- The part `/frames/[FrameIndex]` only needs to be added to the request when the SOP instance may contain multi-frame images, which is indicated in Table 9 below. Since the approaches of retrieving a single-frame or multi-frame image differ slightly, these are described separately below.
+- By default, the request returns binary DICOM instances, while adding `/rendered` to the request results in rendered instances in JPEG or PDF format, depending on the SOP class (also see Table 10). For a rendered request, the PHR selects the Accept header based on the SOP Class UID of the instance (DICOM tag `(0008,1150)` in the KOS document), as specified in Table 10.
+- The part `/frames/[FrameIndex]` only needs to be added to the request when the SOP instance may contain multi-frame images, which is indicated in Table 9 below. Since the approaches of retrieving a single-frame or multi-frame image differ slightly, these are described separately below. These image retrieval procedures do not apply to the SOP classes that are rendered as PDF, which are retrieved as complete documents as described below Table 10.
 
 **<a name="RetrieveSingleFrameImage"></a> Retrieve single-frame image** <br/>
 Instead of constructing the above URL from scratch by searching all these identifier values from various locations within the KOS document, DICOM tag `(0008,1115)` (Referenced Series Sequence) provides a structured way to access this information. This sequence contains one or more referenced image series. Each item in the sequence corresponds to a specific series and contains:
@@ -250,7 +250,7 @@ where `[FrameIndex]` attains the values 1, 2, 3, ..., Number of Frames, consecut
 If Number of Frames is equal to 1 or if Number of Frames is missing, the PHR SHALL treat the instance as a single-frame image and follow the image retrieval approach described in the {{pagelink: TD, text: previous subsection, anchor: RetrieveSingleFrameImage}}.
 
 **Supported SOP classes and WADO-RS requests** <br/>
-The table below indicates the minimal set of SOP classes that SHALL be supported. If, for a certain series in the sequence, a SOP Class UID is present in DICOM tag `(0008,1150)` other than those specified below, the PHR MAY still retrieve the corresponding image, but is not required to do so.
+The table below indicates the minimal set of SOP classes that SHALL be supported. If, for a certain series in the sequence, a SOP Class UID is present in DICOM tag `(0008,1150)` other than those specified below, the PHR MAY still retrieve the corresponding instance, but is not required to do so.
 
 | SOP Class Name | SOP Class UID | Description | Corresponding modality | May contain multi-frame images |
 | --- | --- | --- | --- | --- |
@@ -279,18 +279,21 @@ The table below indicates the minimal set of SOP classes that SHALL be supported
 
 **<a name="SupportedSOPClasses"></a> Table 9: Supported SOP classes**
 
-The PHR SHALL provide an HTTP Accept header to indicate the preferred MIME type, such that the XIS can provide the (image) instance in the preferred format. The table below indicates which MIME types as value of the Accept header SHALL be supported by the XIS, as well as the corresponding WADO-RS request (both forms) that needs to be executed by the PHR.
+The PHR SHALL provide an HTTP Accept header to indicate the preferred MIME type, such that the XIS can provide the DICOM instance in the preferred format. The table below indicates which MIME types as value of the Accept header SHALL be supported by the XIS for each applicable SOP class, as well as the corresponding WADO-RS request (both forms) that needs to be executed by the PHR.
 
-| WADO-RS request | Accept header |
-| --- | --- |
-| `GET [RetrieveURL]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}` | *application/dicom* |
-| `GET [RetrieveURL]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}/rendered` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}/rendered` | *image/jpeg* |
+| Applicable SOP classes | WADO-RS request | Accept header |
+| --- | --- | --- |
+| All SOP classes in Table 9 | `GET [RetrieveURL]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}` | *application/dicom* |
+| All SOP classes in Table 9 that are not listed in the next row | `GET [RetrieveURL]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}/rendered` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]{/frames/[FrameIndex]}/rendered` | *image/jpeg* |
+| Encapsulated PDF Storage (1.2.840.10008.5.1.4.1.1.104.1) <br/> Basic Text SR Storage (1.2.840.10008.5.1.4.1.1.88.11) <br/> Enhanced SR Storage (1.2.840.10008.5.1.4.1.1.88.22) <br/> Comprehensive SR Storage (1.2.840.10008.5.1.4.1.1.88.33) <br/> X-Ray Radiation Dose SR Storage (1.2.840.10008.5.1.4.1.1.88.67) <br/> 12-lead ECG Waveform Storage (1.2.840.10008.5.1.4.1.1.9.1.1) | The instance-level requests with the `/rendered` suffix (without `/frames`): <br/> `GET [RetrieveURL]/instances/[SOPInstanceUID]/rendered` <br/> `GET [WadoRsEndpoint]/studies/[StudyInstanceUID]/series/[SeriesInstanceUID]/instances/[SOPInstanceUID]/rendered` | *application/pdf* |
 
 **Table 10: Supported WADO-RS requests**
+
+For the SOP classes in the last row of Table 10, a request to `/rendered` with an Accept header of *application/pdf* retrieves the complete document, which the XIS SHALL return in PDF format. PDF pages are not DICOM frames, so the PHR SHALL NOT include `/frames/[FrameIndex]` in requests for these instances. To retrieve the complete DICOM instance instead, the PHR can omit `/rendered` and use the Accept header in the first row of Table 10.
 
 See [WADO-RS Retrieve (RAD-107)](https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol2.pdf), section 4.107, for further details.
 
 ##### XIS: response message (WADO-RS RAD-107)
-The XIS returns an HTTP Status code appropriate to the processing outcome. When the requested (image) instance is returned, the XIS SHALL respond with HTTP Status Code 200, and the (image) instance SHOULD use a correct content type based on the Accept header supplied in the request by the PHR.
+The XIS returns an HTTP Status code appropriate to the processing outcome. When the requested instance is returned, the XIS SHALL respond with HTTP Status Code 200, and the returned content SHOULD use a correct content type based on the Accept header supplied in the request by the PHR. The XIS SHALL support the rendered media types in Table 10 for the SOP classes listed there.
 
 See [WADO-RS Retrieve (RAD-107)](https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol2.pdf), section 4.107, for further details.
