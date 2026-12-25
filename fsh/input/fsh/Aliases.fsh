@@ -9,6 +9,7 @@ Alias: $DCM = http://dicom.nema.org/resources/ontology/DCM
 Alias: $DCMUID = http://dicom.nema.org/resources/ontology/DCMUID
 Alias: $DICOMUniqueId = urn:dicom:uid
 Alias: $FormatCode = http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode
+Alias: $LOINC = http://loinc.org
 Alias: $MedMijModalityValueSetOID = urn:oid:2.16.528.1.1023.4.2.2
 Alias: $MedMijModalityValueSetURL = http://medmij.nl/fhir/ValueSet/Modality
 Alias: $ModalityCombinedValueSetOID = urn:oid:2.16.528.1.1023.4.2.1

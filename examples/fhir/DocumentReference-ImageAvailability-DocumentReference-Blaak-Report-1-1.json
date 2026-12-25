@@ -25,9 +25,9 @@
   "type": {
     "coding": [
       {
-        "code": "3511000087103",
-        "system": "http://snomed.info/sct",
-        "display": "röntgenfoto van rechter sleutelbeen"
+        "code": "85430-7",
+        "system": "http://loinc.org",
+        "display": "Diagnostic imaging report - example sections and entries"
       }
     ]
   },
@@ -73,6 +73,17 @@
     }
   ],
   "context": {
+    "event": [
+      {
+        "coding": [
+          {
+            "code": "3511000087103",
+            "system": "http://snomed.info/sct",
+            "display": "röntgenfoto van rechter sleutelbeen"
+          }
+        ]
+      }
+    ],
     "period": {
       "start": "2024-05-23"
     },
