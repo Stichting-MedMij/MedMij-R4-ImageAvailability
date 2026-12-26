@@ -25,9 +25,9 @@
   "type": {
     "coding": [
       {
-        "code": "399208008",
-        "system": "http://snomed.info/sct",
-        "display": "longfoto"
+        "code": "85430-7",
+        "system": "http://loinc.org",
+        "display": "Diagnostic imaging report - example sections and entries"
       }
     ]
   },
@@ -73,6 +73,17 @@
     }
   ],
   "context": {
+    "event": [
+      {
+        "coding": [
+          {
+            "code": "399208008",
+            "system": "http://snomed.info/sct",
+            "display": "longfoto"
+          }
+        ]
+      }
+    ],
     "period": {
       "start": "1993-02-06"
     },

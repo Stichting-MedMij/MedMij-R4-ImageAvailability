@@ -120,7 +120,7 @@ Description: "Imaging study including images and reports."
   * ProcedureEndDate 0..1 dateTime "Procedure end date" "The end date (and if possible end time) of the procedure. A 'vague' date, such as only the year, is permitted.\nThe element offers the option to indicate the end of the period of a series of related procedures. The end date element is only used for a procedures that takes some time and is then always applied. If the procedure still continues, the value is left empty. For instantaneous or very short lasting procedures the element is omitted."
     * ^alias = "VerrichtingEindDatum"
   * ProcedureType 0..1 CodeableConcept "Procedure type" "Description of the procedure and/or the performed imaging study (e.g. CT thorax, MRI knee, ultrasonography of breast, X-ray)."
-  * ProcedureType from http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.133.11.1--20230808113539 (extensible)
+  * ProcedureType from http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.133.11.1--20230808113539 (required)
     * ^alias = "VerrichtingType"
   * ProcedureAnatomicalLocation 0..1 BackboneElement "Procedure anatomical location" "Anatomical location which is the focus of the procedure."
     * ^alias = "VerrichtingAnatomischeLocatie"

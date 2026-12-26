@@ -7,7 +7,7 @@ Usage: #example
   * system = $DICOMUniqueId
   * value = "urn:oid:2.25.30908951586507656182973713777298371979" // document uniqueId | Onderzoek.Beeldinformatie.BeeldinformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
+* type = $LOINC#18748-4 "Diagnostic imaging study" // geen mapping naar dataset
 * category
   * coding[images] = $XDSClassCode#IMAGES "Images" // classCode
 * subject = Reference(ImageAvailability-Patient-Blaak) "Pieter Blaak"
@@ -24,6 +24,7 @@ Usage: #example
     * creation = "2024-05-23T12:00:00+02:00" // creationTime | Onderzoek.Beeldinformatie.DatumTijd
   * format = $DCMUID#1.2.840.10008.5.1.4.1.1.88.59 // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $NullFlavor#OTH "Other" // Onderzoek.Verrichting.VerrichtingType
   * event[modality] = $DCM#OT "Other Modality" // Onderzoek.Beeldinformatie.Modaliteit
   * period.start = "2024-05-23" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V6 "Algemeen ziekenhuis" // Zorgaanbieder.OrganisatieType
@@ -48,7 +49,7 @@ Usage: #example
   * system = $URI
   * value = "urn:uuid:b042e5cc-442d-4abd-840d-57f3c9f86f73" // document uniqueId | Onderzoek.Verslaginformatie.VerslaginformatieIdentificatienummer
 * status = #current // availabilityStatus | geen mapping naar dataset
-* type = $SCT#3511000087103 "röntgenfoto van rechter sleutelbeen" // Onderzoek.Verrichting.VerrichtingType
+* type = $LOINC#85430-7 "Diagnostic imaging report - example sections and entries" // geen mapping naar dataset
 * category
   * coding[reports] = $XDSClassCode#REPORTS "Reports" // classCode
 * subject = Reference(ImageAvailability-Patient-Blaak) "Pieter Blaak"
@@ -65,6 +66,7 @@ Usage: #example
     * creation = "2024-05-24T12:00:00+02:00" // creationTime | Onderzoek.Verslaginformatie.DatumTijd
   * format = $FormatCode#urn:ihe:rad:PDF // formatCode | geen mapping naar dataset
 * context
+  * event[procedureType] = $SCT#3511000087103 "röntgenfoto van rechter sleutelbeen" // Onderzoek.Verrichting.VerrichtingType
   * period.start = "2024-05-23" // serviceStartTime | Onderzoek.Verrichting.VerrrichtingStartdatum
   * facilityType = $OrganizationType#V6 "Algemeen ziekenhuis" // Zorgaanbieder.OrganisatieType
   * practiceSetting = $SCT#394734003 "Radiological specialties" // Overgenomen uit de Nictiz IG, moet mogelijk specifieker

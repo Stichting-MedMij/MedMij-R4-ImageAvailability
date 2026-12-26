@@ -25,9 +25,9 @@
   "type": {
     "coding": [
       {
-        "code": "89846007",
-        "system": "http://snomed.info/sct",
-        "display": "orthopantomografie"
+        "code": "18748-4",
+        "system": "http://loinc.org",
+        "display": "Diagnostic imaging study"
       }
     ]
   },
@@ -74,6 +74,15 @@
   ],
   "context": {
     "event": [
+      {
+        "coding": [
+          {
+            "code": "89846007",
+            "system": "http://snomed.info/sct",
+            "display": "orthopantomografie"
+          }
+        ]
+      },
       {
         "coding": [
           {

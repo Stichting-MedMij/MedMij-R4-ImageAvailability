@@ -10,7 +10,7 @@ Description: "Imaging study including images and reports."
 * insert PublisherAndContact
 * ^purpose = "This DocumentReference resource represents the Study building block for patient use cases in the context of the information standard [Image Availability (Beeldbeschikbaarheid)](https://informatiestandaarden.nictiz.nl/wiki/Landingspagina_Beeldbeschikbaarheid). This profile is based on the [IHE.MHD.UnContained.Comprehensive.DocumentReference profile](https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.UnContained.Comprehensive.DocumentReference)."
 * insert Copyright
-* . obeys bbs-DocumentReference-1 and bbs-DocumentReference-2
+* . obeys bbs-DocumentReference-1 and bbs-DocumentReference-2 and bbs-DocumentReference-4 and bbs-DocumentReference-5
   * ^short = "Study"
   * ^definition = "Imaging study including images and reports."
   * ^alias = "Onderzoek"
@@ -27,18 +27,35 @@ Description: "Imaging study including images and reports."
   * ^short = "AvailabilityStatus"
   * ^definition = "The lifecycle status of the document."
   * ^patternCode = #current
-* type from http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.133.11.1--20230808113539 (extensible)
-  * ^short = "ProcedureType / TypeCode"
-  * ^definition = """
-      * Description of the procedure and/or the performed imaging study (e.g. CT thorax, MRI knee, ultrasonography of breast, X-ray).
-      * The code specifying the precise kind of document (e.g. Pulmonary History and Physical, Discharge Summary, Ultrasound Report).
-    """
+* type
+  * ^short = "Kind of document: imaging study or imaging report"
+  * ^definition = "The code specifying the precise kind of document: the manifest (DICOM KOS) of an imaging study, or an imaging report."
   * ^comment = """
-    The value set bound to this element is a thesaurus managed, owned and distributed by DHD (namely the Verrichtingenthesaurus (VT)). Every concept in the VT is linked to a unique SNOMED concept, but it is no SNOMED reference set, and in particular it is not published on the SNOMED browsers. In order to retrieve the contents of the VT, authorized access is required.
+    `.type` contains exactly one of two fixed LOINC codes, possibly alongside other codings:
+    * 18748-4 for an imaging study manifest (DICOM KOS);
+    * 85430-7 for an imaging report.
 
-    The XDS metadata element typeCode, which normally contains the precise type of document, is mapped on `.type` in [core FHIR](https://hl7.org/fhir/R4/documentreference-mappings.html#xds). In XDS-I, and consequently, the Nictiz IG, the typeCode element is used to indicate the procedure type instead. Even though `.context.event` is better suited to convey the procedure type from a FHIR perspective, the core FHIR mapping between typeCode and `.type` is retained.
+    These are the codes the European imaging profiles prescribe: [EU-MADO DICOM KOS DocumentReference](https://hl7.eu/fhir/imaging-manifest/en/StructureDefinition-EuMadoDicomKosDocumentReference.html) uses 18748-4 and [Imaging Report DocumentReference](https://hl7.eu/fhir/imaging/en/StructureDefinition-DocumentReferenceImagingReport.html) uses 85430-7.
+
+    `.category` currently conveys the same distinction with the IHE classCodes IMAGES and REPORTS. Invariant bbs-DocumentReference-5 requires `.type` and `.category` to match.
+
+    This deviates from the Nictiz BBS 1.0 standard. There, following XDS-I, the XDS typeCode conveys the procedure type from the Verrichtingenthesaurus (VT), and the core FHIR mapping puts typeCode on `.type`. In this profile, `.type` only conveys the kind of document. When DocumentReferences are derived from BBS 1.0 XDS metadata, typeCode maps to `.context.event[procedureType]`, not to `.type`.
     """
-  * ^alias = "VerrichtingType"
+  * coding 1..*
+    * ^slicing.discriminator.type = #value
+    * ^slicing.discriminator.path = "$this"
+    * ^slicing.rules = #open
+  * coding contains
+      images 0..1 and
+      reports 0..1
+  * coding[images]
+    * ^patternCoding = $LOINC#18748-4
+    * ^condition[0] = "bbs-DocumentReference-4"
+    * ^condition[1] = "bbs-DocumentReference-5"
+  * coding[reports]
+    * ^patternCoding = $LOINC#85430-7
+    * ^condition[0] = "bbs-DocumentReference-4"
+    * ^condition[1] = "bbs-DocumentReference-5"
 * category
   * ^short = "ClassCode"
   * ^definition = "The code specifying the particular kind of document."
@@ -53,9 +70,11 @@ Description: "Imaging study including images and reports."
     * ^patternCoding = $XDSClassCode#IMAGES
     * ^condition[0] = "bbs-DocumentReference-1"
     * ^condition[1] = "bbs-DocumentReference-2"
+    * ^condition[2] = "bbs-DocumentReference-5"
   * coding[reports]
     * ^patternCoding = $XDSClassCode#REPORTS
-    * ^condition = "bbs-DocumentReference-1"
+    * ^condition[0] = "bbs-DocumentReference-1"
+    * ^condition[1] = "bbs-DocumentReference-5"
 * subject only Reference(Patient or http://nictiz.nl/fhir/StructureDefinition/nl-core-Patient)
   * ^short = "Patient / PatientId"
   * ^alias = "Patient"
@@ -154,8 +173,22 @@ Description: "Imaging study including images and reports."
     * ^short = "EventCodeList"
     * ^definition = "This list of codes represents the main clinical acts, such as a colonoscopy or an appendectomy, being documented."
   * event contains
+    procedureType 0..1 and
     procedureAnatomicalLocation 0..1 and
     modality 0..*
+  * event[procedureType] from http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.133.11.1--20230808113539 (required)
+    * ^short = "ProcedureType"
+    * ^definition = "Description of the procedure and/or the performed imaging study (e.g. CT thorax, MRI knee, ultrasonography of breast, X-ray)."
+    * ^comment = """
+      The value set bound to this element is a thesaurus managed, owned and distributed by DHD (namely the Verrichtingenthesaurus (VT)). Every concept in the VT is linked to a unique SNOMED concept, but it is no SNOMED reference set, and in particular it is not published on the SNOMED browsers. In order to retrieve the contents of the VT, authorized access is required.
+
+      In the logical model, ProcedureType is required (1..1) for the timeline. In this profile the slice is optional, because many sources cannot provide a VT code.
+
+      The slice is recognized by its binding to the VT. A procedure that is only coded otherwise, for example with a local code, does not match the slice and is conveyed in the open part of `.context.event`.
+
+      In the Nictiz BBS 1.0 standard, the procedure type is conveyed in the XDS typeCode, which core FHIR maps to `.type`. In this profile, `.type` only conveys the kind of document.
+      """
+    * ^alias = "VerrichtingType"
   * event[procedureAnatomicalLocation] only http://nictiz.nl/fhir/StructureDefinition/nl-core-AnatomicalLocation
   * event[procedureAnatomicalLocation] from http://decor.nictiz.nl/fhir/ValueSet/2.16.840.1.113883.2.4.3.11.60.106.11.19--20240205123345 (required)
     * ^short = "ProcedureAnatomicalLocation / Location"
@@ -268,6 +301,16 @@ Description: "Each DICOM UID value is a proper OID."
 Severity: #error
 Expression: "$this.startsWith('urn:oid:')"
 
+Invariant: bbs-DocumentReference-4
+Description: "Either a document type for an image or a report is present."
+Severity: #error
+Expression: "type.coding.where(system = 'http://loinc.org' and code = '18748-4').exists() xor type.coding.where(system = 'http://loinc.org' and code = '85430-7').exists()"
+
+Invariant: bbs-DocumentReference-5
+Description: "The category matches the document type: IMAGES for 18748-4, REPORTS for 85430-7."
+Severity: #error
+Expression: "(type.coding.where(system = 'http://loinc.org' and code = '18748-4').exists() implies category.coding.where(system = 'urn:oid:1.3.6.1.4.1.19376.1.2.6.1' and code = 'IMAGES').exists()) and (type.coding.where(system = 'http://loinc.org' and code = '85430-7').exists() implies category.coding.where(system = 'urn:oid:1.3.6.1.4.1.19376.1.2.6.1' and code = 'REPORTS').exists())"
+
 Mapping: BbsDocumentReferenceBeeldbeschikbaarheidNictiz
 Source: BbsDocumentReference
 Target: "https://decor.nictiz.nl/pub/bbs/bbs-html-20240208T092809/ds-2.16.840.1.113883.2.4.3.11.60.133.1.1-2022-03-09T122352.html"
@@ -276,7 +319,6 @@ Title: "ART-DECOR Dataset BBS 1.0.0-alpha.2 20240208"
 * -> "bbs-dataelement-66" "Study"
 * masterIdentifier -> "bbs-dataelement-100" "ReportInformationIdentificationNumber"
 * masterIdentifier -> "bbs-dataelement-784" "ImageInformationIdentificationNumber"
-* type -> "bbs-dataelement-176" "ProcedureType"
 * subject -> "bbs-dataelement-132" "Patient"
 * date -> "bbs-dataelement-101" "DateTime"
 * date -> "bbs-dataelement-69" "DateTime"
@@ -291,6 +333,7 @@ Title: "ART-DECOR Dataset BBS 1.0.0-alpha.2 20240208"
   * event[procedureAnatomicalLocation] -> "bbs-dataelement-179" "Location"
     * extension[http://nictiz.nl/fhir/StructureDefinition/ext-AnatomicalLocation.Laterality]
       * valueCodeableConcept -> "bbs-dataelement-180" "Laterality"
+  * event[procedureType] -> "bbs-dataelement-176" "ProcedureType"
   * period
     * start -> "bbs-dataelement-174" "ProcedureStartDate"
     * end -> "bbs-dataelement-175" "ProcedureEndDate"
@@ -321,7 +364,6 @@ Id: ihexds-dataset-2024-20220712
 Title: "ART-DECOR Dataset Nationale IHE MetaData Set (2024)"
 * masterIdentifier -> "ihexds-dataelement-29" "uniqueID"
 * status -> "ihexds-dataelement-3" "availabilityStatus"
-* type -> "ihexds-dataelement-28" "typeCode"
 * category -> "ihexds-dataelement-9" "classCode"
 * subject -> "ihexds-dataelement-19" "patientId"
 * date -> "ihexds-dataelement-11" "creationTime"
