@@ -49,17 +49,20 @@ Het doel is om patiënten toegang te geven tot medische beelden en bijbehorende 
 Roos Dalstra heeft pijn op de borst en besluit naar de huisartsenpost te gaan. Hier aangekomen wordt ze gelijk naar de spoedeisende hulp doorverwezen. Er wordt een echo gemaakt van het hart. De cardioloog besluit haar in te sturen naar het academische ziekenhuis i.v.m. andere aandoeningen die Roos ook heeft. In het academische ziekenhuis worden nog een CT-scan en thoraxröntgenfoto gemaakt. Roos verblijft enkele dagen in het ziekenhuis en mag daarna naar huis. Roos wil bij thuiskomst de radiologische beelden en de bijbehorende verslagen van beide ziekenhuizen in haar persoonlijke gezondheidsomgeving (PGO) inzien. Hierdoor krijgt ze meer inzicht in haar situatie en kan ze de vervolgbehandeling beter voorbereiden.
 
 #### Procesbeschrijving beeld en verslag
+Ophalen en het overzicht zijn twee aparte stappen. Bij het ophalen ontvangt de PGO een lijst met metadata over de beschikbare beelden en verslagen, nog niet de beelden en verslagen zelf. De patiënt ziet deze lijst van beelden en/of verslagen in het overzicht. Pas als de patiënt een beeld of verslag kiest, vraagt de PGO dat op bij de zorgaanbieder.
 
 ##### Preproces
 - De patiënt heeft toestemming gegeven voor het elektronisch uitwisselen van medische gegevens tussen de zorgverlener en de eigen PGO.
 - Het beeld en/of het verslag zijn geregistreerd en beschikbaar voor systemen die gegevens kunnen verzamelen.
 
 ##### Proces
-- De patiënt raadpleegt het overzicht van beelden en verslagen in de eigen PGO.
-- Het systeem van de patiënt (PGO) vraagt om beschikbare beelden en verslagen bij de zorgaanbieder.
-- Het systeem van de zorgaanbieder (XIS) levert een lijst met metadata over de gevonden beelden en verslagen op voor de patiënt.
-- De patiënt gebruikt de PGO om het gewenste beeld en/of verslag uit het overzicht te raadplegen of te downloaden.
-- Het systeem van de zorgaanbieder (XIS) levert het gevraagde beeld en/of verslag op voor de patiënt.
+- De patiënt start in de eigen PGO het ophalen van het overzicht van beschikbare beelden en verslagen bij de zorgaanbieder.
+- Het systeem van de patiënt (PGO) vraagt bij de zorgaanbieder op welke beelden en verslagen beschikbaar zijn.
+- Het systeem van de zorgaanbieder (XIS) levert een lijst met metadata over de gevonden beelden en verslagen.
+- De patiënt opent in de eigen PGO het overzicht van beelden en verslagen en ziet welke beelden en verslagen beschikbaar zijn.
+- De patiënt kiest in het overzicht het gewenste beeld en/of verslag om te bekijken of te downloaden.
+- Het systeem van de patiënt (PGO) vraagt het gekozen beeld en/of verslag op bij de zorgaanbieder.
+- Het systeem van de zorgaanbieder (XIS) levert het gekozen beeld en/of verslag.
 
 ##### Postproces
 - De patiënt ziet het opgevraagde beeld en/of verslag in de eigen PGO.
