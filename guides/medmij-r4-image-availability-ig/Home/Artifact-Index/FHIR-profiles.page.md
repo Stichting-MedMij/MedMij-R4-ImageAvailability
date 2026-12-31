@@ -26,6 +26,7 @@ Note the following:
     - A notable exception on this guideline is the *extensible* binding for VerrichtingTypeDHDCodelijstMetNullFlavor on `.type`, as this value set has a *required* binding in the Nictiz BBS dataset. The latter binding is not retained in the above profile, since it should be possible to convey LOINC codes on `.type`, indicating the type of document.
   - If no concept from the MedMij or Nictiz BBS dataset is mapped on a certain element, but there is a concept from the Nationale IHE MetaData Set mapped to that element, and a value set is linked to that concept, the corresponding ValueSet is adopted on that element with an *extensible* binding;
   - Additional bindings might be added where appropriate (e.g. the *minimum* additional binding on `.context.event[modality]`).
+- The cardinality of the slice `.author[location]` is less strict in the profile than in the derived Logical Model for serving the timeline. In the Logical Model, Location is required exactly once (`1..1`). In the profile, the slice allows more than one occurrence (`1..*`), because sources do not always provide exactly one location.
 
 ## Other profiles
 FHIR R4 conformance resources developed by Nictiz (based on zib publication 2020) from the [nl-core 0.12.0-beta.4 package](https://simplifier.net/packages/nictiz.fhir.nl.r4.nl-core/0.12.0-beta.4) are used and referenced where possible. In particular, the zibs and corresponding nl-core profiles collected in the table below are used.

@@ -73,11 +73,12 @@ Description: "Imaging study including images and reports."
   * ^slicing.rules = #open
   * ^short = "Author"
 * author contains
-    location 1..1 and
+    location 1..* and
     performer 0..*
 * author[location] only Reference(http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthcareProvider-Organization)
   * ^short = "Location"
   * ^definition = "The healthcare center where the procedure was, is or will be carried out."
+  * ^comment = "In the logical model, Location is required exactly once (1..1) for the timeline. In this profile the slice allows more than one occurrence (1..*), because sources do not always provide exactly one location. At least one location is always required."
   * ^alias = "Locatie"
 * author[performer] only Reference(http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-PractitionerRole)
   * ^short = "Performer"
